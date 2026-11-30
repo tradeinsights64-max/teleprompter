@@ -40,7 +40,7 @@
     },
     {
       "id": "ephrem-01",
-      "title": "Ephrem 1 · Tue Dec 1 — The Science of Getting Rich፡ Chapter 1–4 ማጠቃለያ",
+      "title": "1. The Science of Getting Rich፡ Chapter 1–4 ማጠቃለያ",
       "file": "ephrem/ephrem-01-science-of-getting-rich-ch1-4.txt",
       "folder": "Ephrem",
       "ord": 1,
@@ -48,7 +48,7 @@
     },
     {
       "id": "ephrem-02",
-      "title": "Ephrem 2 · Wed Dec 2 — Online business በኢትዮጵያ፡ በስልክና በinternet ብቻ ምን ይሰራል?",
+      "title": "2. Online business በኢትዮጵያ፡ በስልክና በinternet ብቻ ምን ይሰራል?",
       "file": "ephrem/ephrem-02-online-business.txt",
       "folder": "Ephrem",
       "ord": 2,
@@ -56,7 +56,7 @@
     },
     {
       "id": "ephrem-03",
-      "title": "Ephrem 3 · Thu Dec 3 — ገቢዎችና ጉምሩክ፡ ንግድ ፈቃድ፣ እውነቱን እንነጋገር",
+      "title": "3. ገቢዎችና ጉምሩክ፡ ንግድ ፈቃድ፣ እውነቱን እንነጋገር",
       "file": "ephrem/ephrem-03-trade-licence.txt",
       "folder": "Ephrem",
       "ord": 3,
@@ -64,7 +64,7 @@
     },
     {
       "id": "ephrem-04",
-      "title": "Ephrem 4 · Fri Dec 4 — Global Financial Market ምንድነው?",
+      "title": "4. Global Financial Market ምንድነው?",
       "file": "ephrem/ephrem-04-global-financial-market.txt",
       "folder": "Ephrem",
       "ord": 4,
@@ -72,12 +72,12 @@
     },
     {
       "id": "ephrem-05",
-      "title": "Ephrem 5 · Sun Dec 6 — ለሆቴሎች ዕቃ ማቅረብ፡ ችግሩ እና የእኛ መፍትሄ",
+      "title": "5. ለሆቴሎች ዕቃ ማቅረብ፡ ችግሩ እና የእኛ መፍትሄ",
       "file": "ephrem/ephrem-05-hotel-supply.txt",
       "folder": "Ephrem",
       "ord": 5,
       "v": "4096f33b58"
     }
   ],
-  "updated": "2026-11-30T13:26:50Z"
+  "updated": "2026-11-30T13:27:53Z"
 }
