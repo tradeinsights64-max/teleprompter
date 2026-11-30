@@ -55,6 +55,8 @@ button.on{border-color:var(--accent);color:var(--accent)}
 #libList .it{text-align:left;display:flex;flex-direction:column;gap:2px;padding:10px 12px;font:600 16px var(--font)}
 #libList .it small{font:500 12px var(--ui);color:#8b92c4}
 #libList .it.sel{border-color:var(--accent);background:#2a1a10}
+#libList .fh{font:800 14px var(--ui);color:var(--accent);padding:10px 4px 2px;letter-spacing:.03em;flex:none}
+@media (max-width:760px){#libList .fh{align-self:center;white-space:nowrap}}
 #edMain{display:flex;flex-direction:column;gap:10px;min-height:0}
 #title{-webkit-user-select:text;user-select:text;touch-action:auto;font:700 19px var(--font);background:#0c0e22;color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px}
 button.danger{color:#ff8a8a;border-color:#5a2230}
@@ -92,7 +94,7 @@ button.sp{min-width:40px;padding:6px 10px;font-size:18px}
   <button id="mirror" title="Mirror for beam-splitter glass (M)">Mirror</button>
   <button id="full" title="Full screen (F)">⛶</button>
   <button id="edit" title="Edit script (E)">✎ Script</button>
-  <div id="status"><span id="dot"></span><span id="stxt">Ready</span><span id="level"><i></i></span><span id="heard"></span><span style="opacity:.5;font-size:12px">v13</span></div>
+  <div id="status"><span id="dot"></span><span id="stxt">Ready</span><span id="level"><i></i></span><span id="heard"></span><span style="opacity:.5;font-size:12px">v14</span></div>
 </div>
 
 <div id="editor">
@@ -328,8 +330,12 @@ function isDirty(){const x=byId(edId);return !x||x.text!==$('src').value||x.titl
 function markDirty(){$('dirty').textContent=isDirty()?'● not saved':''}
 function renderLib(){
   const L2=[...LIB].sort((a,b)=>b.t-a.t);
-  $('libList').innerHTML=L2.map(x=>{const d=new Date(x.t);const w=x.text.trim()?x.text.trim().split(/\s+/).length:0;
-    return `<button class="it${x.id===edId?' sel':''}" data-id="${x.id}">${escH(x.title||'Untitled')}<small>${d.toLocaleDateString()} · ${w} words${x.id===S.cur?' · ▶ in prompter':''}</small></button>`}).join('');
+  // v14: folders — scripts with a folder (e.g. Ephrem) are grouped under their own heading, below Molla's scripts
+  const item=x=>{const d=new Date(x.t);const w=x.text.trim()?x.text.trim().split(/\s+/).length:0;
+    return `<button class="it${x.id===edId?' sel':''}" data-id="${x.id}">${escH(x.title||'Untitled')}<small>${d.toLocaleDateString()} · ${w} words${x.id===S.cur?' · ▶ in prompter':''}</small></button>`};
+  const folders=[...new Set(L2.filter(x=>x.folder).map(x=>x.folder))].sort();
+  $('libList').innerHTML=L2.filter(x=>!x.folder).map(item).join('')+
+    folders.map(f=>`<div class="fh">📁 ${escH(f)}</div>`+L2.filter(x=>x.folder===f).sort((a,b)=>(a.ord??0)-(b.ord??0)).map(item).join('')).join('');
   $('libList').querySelectorAll('.it').forEach(b=>b.onclick=()=>{if(b.dataset.id===edId)return;if(isDirty()&&!confirm('This script has changes that are not saved. Leave without saving?'))return;openEd(b.dataset.id)});
 }
 function openEd(id){const x=byId(id);if(!x)return;edId=id;$('title').value=x.title;$('src').value=x.text;renderLib();markDirty()}
@@ -389,11 +395,11 @@ async function cloudSync(manual){
     const idx=await r.json();let changed=[],curChanged=false;
     for(const e of idx.scripts||[]){
       const id='cloud-'+e.id;let x=byId(id);
-      if(x&&x.v===e.v)continue;
+      if(x&&x.v===e.v){if(x.folder!==e.folder||x.ord!==e.ord){x.folder=e.folder;x.ord=e.ord;changed.push(e.title)}continue}
       const tr=await fetch('scripts/'+e.file+'?v='+e.v,{cache:'no-store'});if(!tr.ok)continue;
       const text=await tr.text();
       if(!x){x={id};LIB.push(x)}
-      x.title=e.title;x.text=text;x.v=e.v;x.t=Date.now();changed.push(e.title);
+      x.title=e.title;x.text=text;x.v=e.v;x.folder=e.folder;x.ord=e.ord;x.t=Date.now();changed.push(e.title);
       if(S.cur===id)curChanged=true;
     }
     // v13: remove old cloud scripts that are no longer in index.json (past weeks are cleaned every Friday)

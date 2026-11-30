@@ -1,5 +1,5 @@
 {
-  "note": "Only THIS week's scripts are listed. Every Friday ... The teleprompter deletes scripts that leave this list.",
+  "note": "Only THIS week's scripts are listed (Molla). Every Friday ... The teleprompter deletes scripts that leave this list. EXCEPTION: entries with \"folder\" (e.g. Ephrem) are a guest's own scripts in scripts/<folder>/ — NOT part of the Friday cleanup and NOT fed from Trello; never remove or rewrite them unless Molla asks.",
   "open": "gold-weekly-outlook",
   "scripts": [
     {
@@ -37,7 +37,15 @@
       "title": "☁ Episode 6 week — Product intros & outros (P1 P2)",
       "file": "ep06-product-intros.txt",
       "v": "d753475001"
+    },
+    {
+      "id": "ephrem-01",
+      "title": "Ephrem 1 — The Science of Getting Rich: Chapters 1–4 recap",
+      "file": "ephrem/ephrem-01-science-of-getting-rich-ch1-4.txt",
+      "folder": "Ephrem",
+      "ord": 1,
+      "v": "192cc07078"
     }
   ],
-  "updated": "2026-11-30T05:49:24Z"
+  "updated": "2026-11-30T13:24:59Z"
 }

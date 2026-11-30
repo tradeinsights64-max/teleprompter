@@ -1,5 +1,5 @@
 {
-  "note": "Which Trello card feeds which teleprompter script. The sync task rebuilds each script from its card. Only this week's scripts. Every Friday: remove last week's entries here and in index.json, move their .txt to scripts/archive/.",
+  "note": "Which Trello card feeds which teleprompter script. The sync task rebuilds each script from its card. Only this week's scripts. Every Friday: remove last week's entries here and in index.json, move their .txt to scripts/archive/. Guest folders (scripts/ephrem/ = Ephrem) are not from Trello and are never archived on Friday.",
   "cards": [
     {
       "card": "https://trello.com/c/cCZhRmFU",
