@@ -1,30 +1,12 @@
 {
   "note": "Only THIS week's scripts are listed (Molla). Every Friday ... The teleprompter deletes scripts that leave this list. EXCEPTION: entries with \"folder\" (e.g. Ephrem) are a guest's own scripts in scripts/<folder>/ — NOT part of the Friday cleanup and NOT fed from Trello; never remove or rewrite them unless Molla asks.",
-  "open": "gold-weekly-outlook",
+  "open": "ep06-trading-psychology-after-a-loss",
   "scripts": [
     {
       "id": "gold-weekly-outlook",
       "title": "📱 Gold Weekly Outlook — week of Nov 30 (1 min)",
       "file": "gold-weekly-outlook.txt",
       "v": "33680235ca"
-    },
-    {
-      "id": "ep04-fomo",
-      "title": "☁ Episode 4 — FOMO: why you always enter late",
-      "file": "ep04-fomo.txt",
-      "v": "affe405f68"
-    },
-    {
-      "id": "ep04-product-intros",
-      "title": "☁ Episode 4 week — Product & short video intros (P1 P2 L1 C1)",
-      "file": "ep04-product-intros.txt",
-      "v": "1bb9037de4"
-    },
-    {
-      "id": "ep05-execute-the-plan",
-      "title": "☁ Episode 5 — Execute the Plan. Not the Emotion.",
-      "file": "ep05-execute-the-plan.txt",
-      "v": "0386f24da3"
     },
     {
       "id": "ep06-trading-psychology-after-a-loss",
@@ -37,6 +19,12 @@
       "title": "☁ Episode 6 week — Product intros & outros (P1 P2)",
       "file": "ep06-product-intros.txt",
       "v": "d753475001"
+    },
+    {
+      "id": "ep05-execute-the-plan",
+      "title": "☁ Episode 5 — Execute the Plan. Not the Emotion.",
+      "file": "ep05-execute-the-plan.txt",
+      "v": "0386f24da3"
     },
     {
       "id": "ephrem-01",
@@ -79,5 +67,5 @@
       "v": "4096f33b58"
     }
   ],
-  "updated": "2026-11-30T13:27:53Z"
+  "updated": "2026-12-01T04:48:55Z"
 }
