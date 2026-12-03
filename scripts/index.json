@@ -7,19 +7,19 @@
       "id": "p01-website-tour",
       "title": "1. Trade Insight ዌብሳይት — ሙሉ ጉብኝት",
       "file": "p01-website-tour.txt",
-      "v": "d3c01a0001"
+      "v": "d3c01b0001"
     },
     {
       "id": "p02-backtest",
       "title": "2. Backtest — በነጻ፣ በTradingView ሪል ዳታ",
       "file": "p02-backtest.txt",
-      "v": "d3c01a0002"
+      "v": "d3c01b0002"
     },
     {
       "id": "p03-journal",
       "title": "3. Trading Journal + AI Coach",
       "file": "p03-journal.txt",
-      "v": "d3c01a0003"
+      "v": "d3c01b0003"
     },
     {
       "id": "ephrem-01",
@@ -62,5 +62,5 @@
       "v": "4096f33b58"
     }
   ],
-  "updated": "2026-12-03T09:00:00Z"
+  "updated": "2026-12-03T09:20:00Z"
 }
