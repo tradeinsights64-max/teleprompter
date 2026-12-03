@@ -1,30 +1,24 @@
 {
   "note": "Only THIS week's scripts are listed (Molla). Every Friday ... The teleprompter deletes scripts that leave this list. EXCEPTION: entries with \"folder\" (e.g. Ephrem) are a guest's own scripts in scripts/<folder>/ — NOT part of the Friday cleanup and NOT fed from Trello; never remove or rewrite them unless Molla asks.",
-  "open": "ep06-trading-psychology-after-a-loss",
+  "open": "p01-website-tour",
   "scripts": [
     {
-      "id": "gold-weekly-outlook",
-      "title": "📱 Gold Weekly Outlook — week of Nov 30 (1 min)",
-      "file": "gold-weekly-outlook.txt",
-      "v": "33680235ca"
+      "id": "p01-website-tour",
+      "title": "1. Trade Insight ዌብሳይት — ሙሉ ጉብኝት",
+      "file": "p01-website-tour.txt",
+      "v": "d3c01a0001"
     },
     {
-      "id": "ep06-trading-psychology-after-a-loss",
-      "title": "☁ Episode 6 — Trading Psychology After a Loss (nervous system under pressure)",
-      "file": "ep06-trading-psychology-after-a-loss.txt",
-      "v": "15513e3ec2"
+      "id": "p02-backtest",
+      "title": "2. Backtest — በነጻ፣ በTradingView ሪል ዳታ",
+      "file": "p02-backtest.txt",
+      "v": "d3c01a0002"
     },
     {
-      "id": "ep06-product-intros",
-      "title": "☁ Episode 6 week — Product intros & outros (P1 P2)",
-      "file": "ep06-product-intros.txt",
-      "v": "d753475001"
-    },
-    {
-      "id": "ep05-execute-the-plan",
-      "title": "☁ Episode 5 — Execute the Plan. Not the Emotion.",
-      "file": "ep05-execute-the-plan.txt",
-      "v": "0386f24da3"
+      "id": "p03-journal",
+      "title": "3. Trading Journal + AI Coach",
+      "file": "p03-journal.txt",
+      "v": "d3c01a0003"
     },
     {
       "id": "ephrem-01",
@@ -67,5 +61,5 @@
       "v": "4096f33b58"
     }
   ],
-  "updated": "2026-12-01T04:48:55Z"
+  "updated": "2026-12-03T07:58:00Z"
 }
