@@ -94,7 +94,7 @@ button.sp{min-width:40px;padding:6px 10px;font-size:18px}
   <button id="mirror" title="Mirror for beam-splitter glass (M)">Mirror</button>
   <button id="full" title="Full screen (F)">⛶</button>
   <button id="edit" title="Edit script (E)">✎ Script</button>
-  <div id="status"><span id="dot"></span><span id="stxt">Ready</span><span id="level"><i></i></span><span id="heard"></span><span style="opacity:.5;font-size:12px">v15</span></div>
+  <div id="status"><span id="dot"></span><span id="stxt">Ready</span><span id="level"><i></i></span><span id="heard"></span><span style="opacity:.5;font-size:12px">v16</span></div>
 </div>
 
 <div id="editor">
@@ -154,6 +154,8 @@ Stop Loss ትረሳለህ።
 let S=store.get('ti-prompter',{script:SAMPLE,fs:64,speed:15,spv:2,mode:'voice',mirror:false,line:0});
 // v8: speed is a number 1–50 (3 px/s per step at size 64); convert the old 10–140 slider value once
 if(S.spv!==2){S.speed=Math.max(1,Math.min(50,Math.round((+S.speed||45)/3)));S.spv=2}
+// v16: reading line back to Middle once (Molla: the white text must sit in the centre of the screen)
+if(S.posv!==16){S.pos='Middle';S.posv=16}
 let L=[];          // lines: {el,kind,words:[{el,norm}]}
 let W=[];          // flat spoken words: {li,wi,norm}
 let ptr=0;         // index in W of next expected word
@@ -198,9 +200,13 @@ function lineTop(i){return L[i]?L[i].el.offsetTop:0}
 function setLine(i,instant){
   i=Math.max(0,Math.min(L.length-1,i));curLine=i;S.line=i;save();
   L.forEach((l,k)=>{l.el.classList.toggle('cur',k===i);l.el.classList.toggle('done',k<i&&l.kind==='text')});
-  const y=window.innerHeight*parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--readY'))/100;
+  const vh=window.innerHeight;
+  const y=vh*parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--readY'))/100;
   const tr=$('track');if(instant){tr.style.transition='none';requestAnimationFrame(()=>tr.style.transition='')}
-  tr.style.transform=`translateY(${y-lineTop(i)-L[i].el.offsetHeight*0.35}px)`;
+  // v16: centre the whole white (current) block on the reading line, and keep it clear of the top fade and the bottom fade/control bar
+  const h=L[i].el.offsetHeight,minTop=vh*0.15,maxBot=vh*0.74;
+  let top=y-h/2;if(top+h>maxBot)top=maxBot-h;if(top<minTop)top=minTop;
+  tr.style.transform=`translateY(${top-lineTop(i)}px)`;
   // move pointer to first word of this line if pointer is outside it
   const f=W.findIndex(w=>w.li>=i);if(f>=0&&(W[ptr]?W[ptr].li!==i:true)&&!(W[ptr]&&W[ptr].li>i&&W[ptr].li<i))ptr=W[ptr]&&W[ptr].li===i?ptr:f;
   paintWords();
@@ -313,7 +319,7 @@ $('spDn').onclick=()=>setSpeed(S.speed-1,true);
 $('spUp').onclick=()=>setSpeed(S.speed+1,true);
 $('sens').oninput=e=>{S.sens=+e.target.value;save()};
 $('mirror').onclick=()=>{S.mirror=!S.mirror;save();applyLook()};
-const POS=[{n:'Top',y:30},{n:'Middle',y:50},{n:'Low',y:62}];
+const POS=[{n:'Top',y:30},{n:'Middle',y:46},{n:'Low',y:58}];
 function applyPos(){const p=POS.find(o=>o.n===S.pos)||POS[1];document.documentElement.style.setProperty('--readY',p.y+'vh');$('pos').textContent='⇕ '+p.n;if(typeof curLine!=='undefined'&&L&&L.length)setLine(curLine)}
 $('pos').onclick=()=>{const i=POS.findIndex(o=>o.n===S.pos);S.pos=POS[((i<0?1:i)+1)%POS.length].n;save();applyPos();toast&&toast('Reading line: '+S.pos)};
 applyPos();
