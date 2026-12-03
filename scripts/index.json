@@ -1,26 +1,24 @@
 {
   "note": "Only THIS week's scripts are listed (Molla). Every Friday ... The teleprompter deletes scripts that leave this list. EXCEPTION: entries with \"folder\" (e.g. Ephrem) are a guest's own scripts in scripts/<folder>/ — NOT part of the Friday cleanup and NOT fed from Trello; never remove or rewrite them unless Molla asks. \"purge\": title words — any local (device-saved) non-folder script whose title contains one is deleted on the device; keep only old-script words here.",
-  "open": "p01-website-tour",
-  "purge": ["episode 6", "episode 5", "episode 4", "ep06", "ep05", "ep04", "ep 6", "ep 5", "gold weekly outlook", "product intros", "trading psychology after a loss", "execute the plan", "1 percent rule", "1% rule", "fomo"],
+  "open": "",
+  "purge": [
+    "episode 6",
+    "episode 5",
+    "episode 4",
+    "ep06",
+    "ep05",
+    "ep04",
+    "ep 6",
+    "ep 5",
+    "gold weekly outlook",
+    "product intros",
+    "trading psychology after a loss",
+    "execute the plan",
+    "1 percent rule",
+    "1% rule",
+    "fomo"
+  ],
   "scripts": [
-    {
-      "id": "p01-website-tour",
-      "title": "1. Trade Insight ዌብሳይት — ሙሉ ጉብኝት",
-      "file": "p01-website-tour.txt",
-      "v": "d3c01b0001"
-    },
-    {
-      "id": "p02-backtest",
-      "title": "2. Backtest — በነጻ፣ በTradingView ሪል ዳታ",
-      "file": "p02-backtest.txt",
-      "v": "d3c01b0002"
-    },
-    {
-      "id": "p03-journal",
-      "title": "3. Trading Journal + AI Coach",
-      "file": "p03-journal.txt",
-      "v": "d3c01b0003"
-    },
     {
       "id": "ephrem-01",
       "title": "1. The Science of Getting Rich፡ Chapter 1–4 ማጠቃለያ",
@@ -62,5 +60,5 @@
       "v": "4096f33b58"
     }
   ],
-  "updated": "2026-12-03T09:20:00Z"
+  "updated": "2026-12-03T21:42:13Z"
 }
