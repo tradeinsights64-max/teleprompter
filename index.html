@@ -94,7 +94,7 @@ button.sp{min-width:40px;padding:6px 10px;font-size:18px}
   <button id="mirror" title="Mirror for beam-splitter glass (M)">Mirror</button>
   <button id="full" title="Full screen (F)">⛶</button>
   <button id="edit" title="Edit script (E)">✎ Script</button>
-  <div id="status"><span id="dot"></span><span id="stxt">Ready</span><span id="level"><i></i></span><span id="heard"></span><span style="opacity:.5;font-size:12px">v14</span></div>
+  <div id="status"><span id="dot"></span><span id="stxt">Ready</span><span id="level"><i></i></span><span id="heard"></span><span style="opacity:.5;font-size:12px">v15</span></div>
 </div>
 
 <div id="editor">
@@ -403,8 +403,10 @@ async function cloudSync(manual){
       if(S.cur===id)curChanged=true;
     }
     // v13: remove old cloud scripts that are no longer in index.json (past weeks are cleaned every Friday)
+    // v15: also remove local (pasted/saved on this device) copies whose title matches index.json "purge"; folder scripts (Ephrem) are never touched
     const keep=new Set((idx.scripts||[]).map(e=>'cloud-'+e.id));
-    const removed=LIB.filter(x=>String(x.id).startsWith('cloud-')&&!keep.has(x.id));
+    const pg=(idx.purge||[]).map(s=>String(s).toLowerCase()).filter(Boolean);
+    const removed=LIB.filter(x=>{if(x.folder)return false;const cid=String(x.id);if(cid.startsWith('cloud-'))return !keep.has(cid);const tl=String(x.title||'').toLowerCase();return pg.some(p=>tl.includes(p))});
     if(removed.length){LIB=LIB.filter(x=>!removed.includes(x));
       if(!LIB.length)LIB.push({id:'s'+Date.now(),title:'New script',text:'',t:Date.now()});
       if(!byId(S.cur)){const o=idx.open&&byId('cloud-'+idx.open)?'cloud-'+idx.open:[...LIB].sort((a,b)=>b.t-a.t)[0].id;S.cur=o;S.script=byId(o).text||SAMPLE;S.line=0;ptr=0;save();build()}
