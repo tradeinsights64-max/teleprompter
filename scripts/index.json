@@ -1,6 +1,6 @@
 {
   "note": "Only THIS week's scripts are listed (Molla). Every Friday ... The teleprompter deletes scripts that leave this list. EXCEPTION: entries with \"folder\" (e.g. Ephrem) are a guest's own scripts in scripts/<folder>/ — NOT part of the Friday cleanup and NOT fed from Trello; never remove or rewrite them unless Molla asks. \"purge\": title words — any local (device-saved) non-folder script whose title contains one is deleted on the device; keep only old-script words here.",
-  "open": "",
+  "open": "gold-weekly-outlook",
   "purge": [
     "episode 6",
     "episode 5",
@@ -19,6 +19,12 @@
     "fomo"
   ],
   "scripts": [
+    {
+      "id": "gold-weekly-outlook",
+      "title": "📱 Gold Weekly Outlook — week of Dec 7 (1 min)",
+      "file": "gold-weekly-outlook.txt",
+      "v": "5a760630d3"
+    },
     {
       "id": "ephrem-01",
       "title": "1. The Science of Getting Rich፡ Chapter 1–4 ማጠቃለያ",
@@ -60,5 +66,5 @@
       "v": "4096f33b58"
     }
   ],
-  "updated": "2026-12-03T21:42:13Z"
+  "updated": "2026-12-04T22:39:51Z"
 }
