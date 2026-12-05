@@ -94,7 +94,7 @@ button.sp{min-width:40px;padding:6px 10px;font-size:18px}
   <button id="mirror" title="Mirror for beam-splitter glass (M)">Mirror</button>
   <button id="full" title="Full screen (F)">⛶</button>
   <button id="edit" title="Edit script (E)">✎ Script</button>
-  <div id="status"><span id="dot"></span><span id="stxt">Ready</span><span id="level"><i></i></span><span id="heard"></span><span style="opacity:.5;font-size:12px">v16</span></div>
+  <div id="status"><span id="dot"></span><span id="stxt">Ready</span><span id="level"><i></i></span><span id="heard"></span><span style="opacity:.5;font-size:12px">v17</span></div>
 </div>
 
 <div id="editor">
@@ -419,7 +419,11 @@ async function cloudSync(manual){
       changed.push(removed.length+' old script(s) removed')}
     if(changed.length)libSave();
     const openId=idx.open?'cloud-'+idx.open:null;
-    if(openId&&byId(openId)&&S.cloudOpen!==idx.open){S.cloudOpen=idx.open;S.cur=openId;S.script=byId(openId).text;S.line=0;ptr=0;save();build();toast('☁ Opened the latest script: '+byId(openId).title)}
+    // v17: index.json "openAt" = a cue line such as "[4.4]"; the script opens with the first line after that cue in the centre
+    const openKey=idx.open?idx.open+(idx.openAt?'|'+idx.openAt:''):null;
+    if(openId&&byId(openId)&&S.cloudOpen!==openKey){S.cloudOpen=openKey;S.cur=openId;S.script=byId(openId).text;S.line=0;ptr=0;save();build();
+      if(idx.openAt){const c=L.findIndex(l=>l.kind==='cue'&&l.el.textContent.trim()===idx.openAt);if(c>=0){const k=nextTextLine(c,1);ptr=Math.max(0,W.findIndex(w=>w.li>=k));setLine(k,true)}}
+      toast('☁ Opened: '+byId(openId).title+(idx.openAt?' · '+idx.openAt:''))}
     else if(curChanged){const keep=curLine;S.script=byId(S.cur).text;save();build();setLine(Math.min(keep,L.length-1),true);toast('☁ Script updated: '+byId(S.cur).title)}
     else if(changed.length)toast('☁ Updated: '+changed.join(', '));
     else if(manual)toast('☁ Scripts are up to date');
