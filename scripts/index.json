@@ -1,6 +1,6 @@
 {
   "note": "Only THIS week's scripts are listed (Molla). Every Friday ... The teleprompter deletes scripts that leave this list. EXCEPTION: entries with \"folder\" (e.g. Ephrem) are a guest's own scripts in scripts/<folder>/ — NOT part of the Friday cleanup and NOT fed from Trello; never remove or rewrite them unless Molla asks. \"purge\": title words — any local (device-saved) non-folder script whose title contains one is deleted on the device; keep only old-script words here.",
-  "open": "ephrem-03",
+  "open": "ep07-trading-routine",
   "purge": [
     "episode 6",
     "episode 5",
@@ -19,6 +19,18 @@
     "fomo"
   ],
   "scripts": [
+    {
+      "id": "ep07-trading-routine",
+      "title": "☁ Episode 7 — Trading Routine (before, during, after)",
+      "file": "ep07-trading-routine.txt",
+      "v": "0b77f1cbf9"
+    },
+    {
+      "id": "ep07-product-intros",
+      "title": "☁ Episode 7 — Intro & outro for the products",
+      "file": "ep07-product-intros.txt",
+      "v": "a3485b537f"
+    },
     {
       "id": "gold-weekly-outlook",
       "title": "📱 Gold Weekly Outlook — week of Dec 7 (1 min)",
@@ -78,7 +90,7 @@
       "title": "6. ገቢዎችና ጉምሩክ፡ ቀረጥና ታክስ እንዴት ይሰላል",
       "file": "ephrem/ephrem-06-duty-and-tax.txt",
       "folder": "Ephrem",
-      "ord": 7,
+      "ord": 6,
       "v": "342e61e755"
     },
     {
@@ -90,6 +102,6 @@
       "v": "711fb916d4"
     }
   ],
-  "updated": "2026-12-06T14:37:42Z",
+  "updated": "2026-12-07T05:48:59Z",
   "openAt": "[4.4]"
 }
