@@ -1,6 +1,6 @@
 {
   "note": "Only THIS week's scripts are listed (Molla). Every Friday ... The teleprompter deletes scripts that leave this list. EXCEPTION: entries with \"folder\" (e.g. Ephrem) are a guest's own scripts in scripts/<folder>/ — NOT part of the Friday cleanup and NOT fed from Trello; never remove or rewrite them unless Molla asks. \"purge\": title words — any local (device-saved) non-folder script whose title contains one is deleted on the device; keep only old-script words here.",
-  "open": "short-01-website-tools",
+  "open": "",
   "purge": [
     "episode 5",
     "episode 4",
@@ -14,30 +14,6 @@
     "fomo"
   ],
   "scripts": [
-    {
-      "id": "ep06-product-intros",
-      "title": "☁ Episode 6 — Product intros: Trade Insight app + website Academy",
-      "file": "ep06-product-intros.txt",
-      "v": "f0c168a332"
-    },
-    {
-      "id": "ep06-trading-psychology-after-a-loss",
-      "title": "☁ Episode 6 — Nervous system after a loss (Samuel's final)",
-      "file": "ep06-trading-psychology-after-a-loss.txt",
-      "v": "15807b695a"
-    },
-    {
-      "id": "short-01-website-tools",
-      "title": "📱 Short 01 — ይሄን ተጠቀሙ (10 website tools)",
-      "file": "short-01-website-tools.txt",
-      "v": "0716556f54"
-    },
-    {
-      "id": "short-02-two-losses",
-      "title": "📱 Short 02 — ከ2 LOSS በኋላ (Journal discipline)",
-      "file": "short-02-two-losses.txt",
-      "v": "4dc8ac12ae"
-    },
     {
       "id": "ephrem-00",
       "title": "1. እንደገና መመለስ፡ የEphrem NT መግቢያ",
@@ -103,5 +79,5 @@
       "v": "711fb916d4"
     }
   ],
-  "updated": "2026-12-10T09:16:00Z"
+  "updated": "2026-12-10T21:42:14Z"
 }
