@@ -1,6 +1,6 @@
 {
   "note": "Only THIS week's scripts are listed (Molla). Every Friday ... The teleprompter deletes scripts that leave this list. EXCEPTION: entries with \"folder\" (e.g. Ephrem) are a guest's own scripts in scripts/<folder>/ — NOT part of the Friday cleanup and NOT fed from Trello; never remove or rewrite them unless Molla asks. \"purge\": title words — any local (device-saved) non-folder script whose title contains one is deleted on the device; keep only old-script words here.",
-  "open": "",
+  "open": "gold-weekly-outlook",
   "purge": [
     "episode 5",
     "episode 4",
@@ -14,6 +14,12 @@
     "fomo"
   ],
   "scripts": [
+    {
+      "id": "gold-weekly-outlook",
+      "title": "📱 Gold Weekly Outlook — week of Dec 14 (1 min)",
+      "file": "gold-weekly-outlook.txt",
+      "v": "a6da7e6dea"
+    },
     {
       "id": "ephrem-00",
       "title": "1. እንደገና መመለስ፡ የEphrem NT መግቢያ",
@@ -79,5 +85,5 @@
       "v": "711fb916d4"
     }
   ],
-  "updated": "2026-12-10T21:42:14Z"
+  "updated": "2026-12-11T22:41:07Z"
 }
