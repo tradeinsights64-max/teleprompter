@@ -1,6 +1,6 @@
 {
-  "note": "Only THIS week's scripts are listed (Molla). Every Friday ... The teleprompter deletes scripts that leave this list. EXCEPTION: entries with \"folder\" (e.g. Ephrem) are a guest's own scripts in scripts/<folder>/ — NOT part of the Friday cleanup and NOT fed from Trello; never remove or rewrite them unless Molla asks. \"purge\": title words — any local (device-saved) non-folder script whose title contains one is deleted on the device; keep only old-script words here.",
-  "open": "ephrem-w2-1",
+  "note": "Only THIS week's scripts are listed (Molla). Every Friday ... The teleprompter deletes scripts that leave this list. EXCEPTION: entries with \"folder\" (e.g. Ephrem) are a guest's own scripts in scripts/<folder>/ — NOT part of the Friday cleanup and NOT fed from Trello; never remove or rewrite them unless Molla asks. \"purge\": title words — any local (device-saved) non-folder script whose title contains one is deleted on the device; keep only old-script words here. When a script's text changes, change its \"v\" too or devices keep the old copy.",
+  "open": "gold-weekly-outlook",
   "purge": [
     "episode 5",
     "episode 4",
@@ -18,7 +18,7 @@
       "id": "gold-weekly-outlook",
       "title": "📱 Gold Weekly Outlook — week of Dec 14 (1 min)",
       "file": "gold-weekly-outlook.txt",
-      "v": "a6da7e6dea"
+      "v": "f3944087de"
     },
     {
       "id": "ephrem-w2-1",
@@ -61,5 +61,5 @@
       "v": "1892577ddf"
     }
   ],
-  "updated": "2026-12-12T11:02:01Z"
+  "updated": "2026-12-12T14:46:00Z"
 }
