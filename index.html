@@ -409,10 +409,10 @@ async function cloudSync(manual){
       if(S.cur===id)curChanged=true;
     }
     // v13: remove old cloud scripts that are no longer in index.json (past weeks are cleaned every Friday)
-    // v15: also remove local (pasted/saved on this device) copies whose title matches index.json "purge"; folder scripts (Ephrem) are never touched
+    // v15: also remove local (pasted/saved on this device) copies whose title matches index.json "purge"; local folder scripts are never touched; v18: cloud folder scripts (Ephrem) leave the device when they leave index.json
     const keep=new Set((idx.scripts||[]).map(e=>'cloud-'+e.id));
     const pg=(idx.purge||[]).map(s=>String(s).toLowerCase()).filter(Boolean);
-    const removed=LIB.filter(x=>{if(x.folder)return false;const cid=String(x.id);if(cid.startsWith('cloud-'))return !keep.has(cid);const tl=String(x.title||'').toLowerCase();return pg.some(p=>tl.includes(p))});
+    const removed=LIB.filter(x=>{const cid=String(x.id);if(cid.startsWith('cloud-'))return !keep.has(cid);if(x.folder)return false;const tl=String(x.title||'').toLowerCase();return pg.some(p=>tl.includes(p))});
     if(removed.length){LIB=LIB.filter(x=>!removed.includes(x));
       if(!LIB.length)LIB.push({id:'s'+Date.now(),title:'New script',text:'',t:Date.now()});
       if(!byId(S.cur)){const o=idx.open&&byId('cloud-'+idx.open)?'cloud-'+idx.open:[...LIB].sort((a,b)=>b.t-a.t)[0].id;S.cur=o;S.script=byId(o).text||SAMPLE;S.line=0;ptr=0;save();build()}

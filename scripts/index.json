@@ -1,6 +1,6 @@
 {
   "note": "Only THIS week's scripts are listed (Molla). Every Friday ... The teleprompter deletes scripts that leave this list. EXCEPTION: entries with \"folder\" (e.g. Ephrem) are a guest's own scripts in scripts/<folder>/ — NOT part of the Friday cleanup and NOT fed from Trello; never remove or rewrite them unless Molla asks. \"purge\": title words — any local (device-saved) non-folder script whose title contains one is deleted on the device; keep only old-script words here.",
-  "open": "gold-weekly-outlook",
+  "open": "ephrem-w2-1",
   "purge": [
     "episode 5",
     "episode 4",
@@ -21,69 +21,45 @@
       "v": "a6da7e6dea"
     },
     {
-      "id": "ephrem-00",
-      "title": "1. እንደገና መመለስ፡ የEphrem NT መግቢያ",
-      "file": "ephrem/ephrem-00-intro.txt",
+      "id": "ephrem-w2-1",
+      "title": "1. ገንዘብ ልክ እንደ ስፒከር ነው",
+      "file": "ephrem/ephrem-w2-1-money-speaker.txt",
       "folder": "Ephrem",
       "ord": 1,
-      "v": "c4ed9bb513"
+      "v": "f574ab5546"
     },
     {
-      "id": "ephrem-01",
-      "title": "2. The Science of Getting Rich፡ Chapter 1–4 ማጠቃለያ",
-      "file": "ephrem/ephrem-01-science-of-getting-rich-ch1-4.txt",
+      "id": "ephrem-w2-2",
+      "title": "2. The Science of Getting Rich፡ Chapter 5 — ፈጣሪ ሁኑ",
+      "file": "ephrem/ephrem-w2-2-book-ch5.txt",
       "folder": "Ephrem",
       "ord": 2,
-      "v": "27394a49db"
+      "v": "90808903b5"
     },
     {
-      "id": "ephrem-01b",
-      "title": "2b. Chapter 5፡ ሀብት ውድድር አይደለም",
-      "file": "ephrem/ephrem-01b-science-of-getting-rich-ch5.txt",
+      "id": "ephrem-w2-3",
+      "title": "3. እኛ ነጋዴዎች የት እንሳሳታለን?",
+      "file": "ephrem/ephrem-w2-3-ethiopian-business.txt",
       "folder": "Ephrem",
       "ord": 3,
-      "v": "3b4104acde"
+      "v": "5ef29bff26"
     },
     {
-      "id": "ephrem-02",
-      "title": "3. Online business በኢትዮጵያ፡ በስልክና በinternet ብቻ ምን ይሰራል?",
-      "file": "ephrem/ephrem-02-online-business.txt",
+      "id": "ephrem-w2-4",
+      "title": "4. Online ስራ፡ ስልካችሁን ወደ ስራ ቀይሩ",
+      "file": "ephrem/ephrem-w2-4-online-business.txt",
       "folder": "Ephrem",
       "ord": 4,
-      "v": "ee989f3b25"
+      "v": "ca2c415aa0"
     },
     {
-      "id": "ephrem-03",
-      "title": "4. ገቢዎችና ጉምሩክ፡ ንግድ ፈቃድ፣ እውነቱን እንነጋገር",
-      "file": "ephrem/ephrem-03-trade-licence.txt",
+      "id": "ephrem-w2-5",
+      "title": "5. Global Financial Market፡ ገንዘቡ ወደ ማን ይሄዳል?",
+      "file": "ephrem/ephrem-w2-5-global-financial-markets.txt",
       "folder": "Ephrem",
       "ord": 5,
-      "v": "8d31a4204a"
-    },
-    {
-      "id": "ephrem-04",
-      "title": "5. Global Financial Market ምንድነው?",
-      "file": "ephrem/ephrem-04-global-financial-market.txt",
-      "folder": "Ephrem",
-      "ord": 6,
-      "v": "dc4a762fb6"
-    },
-    {
-      "id": "ephrem-06",
-      "title": "6. ገቢዎችና ጉምሩክ፡ ቀረጥና ታክስ እንዴት ይሰላል",
-      "file": "ephrem/ephrem-06-duty-and-tax.txt",
-      "folder": "Ephrem",
-      "ord": 7,
-      "v": "342e61e755"
-    },
-    {
-      "id": "ephrem-05",
-      "title": "7. ለሆቴሎች ዕቃ ማቅረብ፡ ችግሩ እና የእኛ መፍትሄ",
-      "file": "ephrem/ephrem-05-hotel-supply.txt",
-      "folder": "Ephrem",
-      "ord": 8,
-      "v": "711fb916d4"
+      "v": "1892577ddf"
     }
   ],
-  "updated": "2026-12-11T22:41:07Z"
+  "updated": "2026-12-12T11:02:01Z"
 }
