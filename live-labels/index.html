@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live labels — samples</title>
+<meta name="claude:search" content="A live-stream label controller for a trading channel: a risk shield disclaimer that expands and collapses, product promo cards with icons, side-sliding callouts, alert banners for risk, news and session opens, audience questions, a ticker strip, a name bar and live status over a gold chart. Each label group has its own overlay link so it can be moved, resized and hidden separately in OBS or TikTok LIVE Studio. Works like a broadcast graphics package or stream overlay kit.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Noto+Sans+Ethiopic:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--navy:#000080;--orange:#FF6F00;--amber:#FFB020;--red:#E5293B;--green:#16A34A;--blue:#2563EB;--bg:light-dark(#ffffff,#0c0f24);--ink:light-dark(#14142b,#eef0ff);--soft:light-dark(#f2f3f8,#161a38);--line:light-dark(#dcdff0,#2a2f5c);--mute:light-dark(#555a7a,#a9aed6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans","Noto Sans Ethiopic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,select{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+kbd{font:700 12px "Plus Jakarta Sans";background:var(--soft);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--ink)}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;padding:26px 0 20px}
+header h1{font-size:clamp(28px,4.2vw,46px);font-weight:800}
+header p{margin:8px 0 0;max-width:74ch;opacity:.88}
+</style>
+<header><div class="wrap">
+  <h1>Trade Insight live labels</h1>
+  <p>Version 3: every label group has its own link, so in OBS and TikTok LIVE Studio you can move, resize and hide each one separately. Drawn as sharp vectors with their own icons, they stay crisp at any size.</p>
+</div></header>
+
+<style>
+.main{background:var(--soft);padding:22px 0 30px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:16px}
+.panel h3{font-size:13px;color:var(--mute);font-weight:700;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:8px 13px;min-height:40px;font-size:14px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.big{display:flex;gap:8px}
+.big button{flex:1;border:0;border-radius:10px;min-height:48px;font-weight:800;color:#fff;background:var(--orange)}
+.big button.off{background:#6a6f8f}
+.big button.alt{background:var(--navy)}
+.tog{display:grid;gap:2px}
+.tog label{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;font-size:14px;cursor:pointer}
+.tog label:hover{background:var(--soft)}
+.tog input{width:18px;height:18px;accent-color:var(--orange)}
+.tog kbd{margin-left:auto}
+.msg{font-size:13px;color:var(--mute);margin:6px 0 0}
+</style>
+
+<style>
+.stage{position:relative;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,60,.18);aspect-ratio:16/9;width:100%;container-type:inline-size}
+.stage.tall{aspect-ratio:9/16;max-width:400px}
+.stage svg.chart{position:absolute;inset:0;width:100%;height:100%}
+.sym{position:absolute;left:3%;top:3%;font-weight:800;color:#14142b;font-size:max(11px,1.5cqw)}
+.sym small{font-weight:600;color:#6a6f8f;margin-left:6px}
+.tall .sym{top:12%;left:auto;right:4%;font-size:3.2cqw}
+.safe{position:absolute;border:2px dashed rgba(0,0,0,.18);border-radius:10px;color:rgba(0,0,0,.4);font-size:11px;padding:4px 6px;display:none}
+.tall .safe{display:block}
+.ovl{position:absolute;inset:0;transition:opacity .5s}
+.ovl.hidden{opacity:0;pointer-events:none}
+.zone{position:absolute;transition:opacity .4s}
+.zone.off{opacity:0;pointer-events:none}
+.z-disc{left:3%;bottom:4%}
+.tick-on .z-disc,.tick-on .z-live{bottom:calc(4% + 3.6cqw)}
+.z-promo{left:3%;top:13%}
+.z-ask{right:3%;top:13%;text-align:right}
+.z-live{right:3%;bottom:4%}
+.z-side{right:0;top:44%}
+.z-name{left:3%;top:52%}
+.z-alert{left:50%;top:3%;transform:translateX(-50%)}
+.z-tick{left:0;right:0;bottom:0}
+.tall .z-live{left:4%;right:auto;top:8%;bottom:auto}
+.tall .z-disc{left:4%;top:15.5%;bottom:auto}
+.tall .z-promo{left:4%;top:23%}
+.tall .z-side{top:39%}
+.tall .z-alert{left:4%;top:46.5%;transform:none}
+.tall .z-ask{left:4%;right:auto;top:auto;bottom:34%;text-align:left}
+.tall .z-name,.tall .z-tick{display:none}
+.note{margin:10px 0 0;font-size:13px;color:var(--mute);text-align:center}
+</style>
+
+<style>
+/* A risk shield */
+.shield{display:inline-flex;align-items:center;background:rgba(10,12,40,.88);backdrop-filter:blur(8px);color:#fff;border-radius:999px;padding:.32em;font-size:max(10px,1.2cqw);font-weight:600;box-shadow:0 6px 18px rgba(0,0,40,.35);position:relative;overflow:hidden;border:1px solid rgba(255,176,32,.45)}
+.tall .shield{font-size:2.8cqw}
+.shield .sb{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:linear-gradient(145deg,#FFB020,#FF6F00);color:#1a1300;flex:none;font-size:1em}
+.shield .sb svg{width:1.1em;height:1.1em;stroke-width:2.6}
+.shield .sh,.shield .lg{white-space:nowrap;overflow:hidden;transition:max-width .9s cubic-bezier(.2,.8,.2,1),opacity .6s,padding .9s}
+.shield .sh{max-width:14em;padding:0 .9em 0 .6em;opacity:1}
+.shield .lg{max-width:0;opacity:0;padding:0}
+.shield.open .sh{max-width:0;opacity:0;padding:0}
+.shield.open .lg{max-width:46em;opacity:1;padding:0 1em 0 .6em}
+.shield .lg b{color:var(--amber);font-weight:800;margin-right:.4em}
+.shield s{position:absolute;left:0;bottom:0;height:2px;background:var(--amber);width:0;text-decoration:none}
+.shield.open s{animation:drain2 8s linear both}
+@keyframes drain2{from{width:100%}to{width:0}}
+/* B cards */
+.stack{position:relative;width:max(200px,28cqw);height:max(92px,10.5cqw)}
+.tall .stack{width:70cqw;height:25cqw}
+.card{position:absolute;inset:0 auto auto 0;width:100%;display:grid;grid-template-columns:auto 1fr;gap:0 .8em;background:#fff;color:#14142b;border-radius:14px;padding:.8em 1em .8em .8em;box-shadow:0 10px 28px rgba(0,0,60,.22);font-size:max(10px,1.12cqw);transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .7s}
+.tall .card{font-size:2.8cqw}
+.card .ic{grid-row:span 3;width:2.6em;height:2.6em;border-radius:10px;background:linear-gradient(145deg,#1a1aa8,#000060);color:#fff;display:grid;place-items:center;font-size:1.05em}
+.card .ic svg{width:1.3em;height:1.3em}
+.card .tag{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:.7em;padding:.12em .55em;border-radius:5px;margin-right:.45em;vertical-align:.15em}
+.card b{font-size:1.16em;color:var(--navy)}
+.card p{margin:.2em 0 0;line-height:1.3}
+.card small{display:block;margin-top:.3em;color:#6a6f8f;font-weight:600}
+.card[data-i="0"]{transform:none;opacity:1;z-index:3}
+.card[data-i="1"]{transform:translate(8px,-9px) scale(.95);opacity:.5;z-index:2}
+.card[data-i="2"]{transform:translate(16px,-18px) scale(.9);opacity:.22;z-index:1}
+.card.enter{transform:translateX(-30px);opacity:0}
+/* C question */
+.ask{display:inline-flex;gap:.7em;align-items:flex-start;position:relative;overflow:hidden;max-width:max(220px,30cqw);background:linear-gradient(135deg,#FF8A1F,#FF6F00 55%,#F25500);color:#fff;border-radius:16px 16px 4px 16px;padding:.8em 1em 1em;font-weight:700;font-size:max(10px,1.28cqw);box-shadow:0 10px 28px rgba(255,111,0,.38);text-align:left}
+.tall .ask{font-size:3cqw;max-width:66cqw;border-radius:16px 16px 16px 4px}
+.ask .qi{width:2em;height:2em;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;flex:none}
+.ask span{display:block;font-size:.72em;font-weight:600;opacity:.92;margin-bottom:.15em}
+.ask s{position:absolute;left:0;bottom:0;height:4px;background:#fff9;width:100%;animation:drain 13s linear both;text-decoration:none}
+@keyframes drain{to{width:0}}
+.pop{animation:pop .55s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+/* D live chip */
+.live{display:inline-flex;align-items:center;gap:.55em;background:#14142b;color:#fff;border-radius:8px;padding:.42em .85em;font-weight:700;font-size:max(10px,1.15cqw);box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.tall .live{font-size:2.8cqw}
+.live .dot{width:.6em;height:.6em;border-radius:50%;background:#ff2d2d;animation:blink 1.2s infinite;flex:none}
+.live em{font-style:normal;color:var(--orange)}
+@keyframes blink{50%{opacity:.25}}
+.fade{animation:fin .6s ease both}
+@keyframes fin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* E ticker */
+.tick{height:3.6cqw;min-height:24px;background:var(--navy);color:#fff;display:flex;align-items:center;overflow:hidden;font-size:max(11px,1.25cqw);font-weight:600;white-space:nowrap}
+.tick b{background:var(--orange);height:100%;display:grid;place-items:center;padding:0 1em;flex:none;z-index:1}
+.tick span{display:inline-block;padding-left:100%;animation:run 45s linear infinite}
+.tick span i{font-style:normal;color:var(--orange);margin:0 .9em}
+@keyframes run{to{transform:translateX(-100%)}}
+/* G side slide */
+.side{display:flex;align-items:stretch;transform:translateX(105%);transition:transform .8s cubic-bezier(.2,.8,.2,1);box-shadow:0 12px 34px rgba(0,0,60,.35);font-size:max(12px,2.2cqw)}
+.tall .side{font-size:5cqw}
+.side.in{transform:none}
+.side u{width:.45em;background:var(--orange);text-decoration:none}
+.side div{background:linear-gradient(120deg,#000080,#0a0a5c);color:#fff;padding:.45em 1.1em .5em .8em;font-weight:800;line-height:1.1}
+.side div small{display:block;font-size:.45em;font-weight:600;color:#ffd3b0;margin-top:.3em}
+/* H name bar */
+.name{font-size:max(11px,1.35cqw)}
+.name div{display:inline-block;background:var(--navy);color:#fff;font-weight:800;padding:.35em .9em;clip-path:inset(0 100% 0 0);animation:wipe .7s .1s ease forwards}
+.name p{margin:0;display:block;width:max-content;background:#fff;color:#14142b;font-weight:600;font-size:.8em;padding:.3em .9em;border-bottom:3px solid var(--orange);clip-path:inset(0 100% 0 0);animation:wipe .7s .45s ease forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0)}}
+/* K alerts */
+.al{--c:var(--amber);display:flex;align-items:stretch;min-width:max(260px,34cqw);max-width:max(300px,46cqw);background:#0d0f2a;color:#fff;border-radius:14px;overflow:hidden;box-shadow:0 14px 36px rgba(0,0,30,.45),0 0 0 1px color-mix(in srgb,var(--c) 55%,transparent);font-size:max(11px,1.25cqw);position:relative;animation:drop .7s cubic-bezier(.3,1.4,.5,1) both}
+.tall .al{font-size:2.9cqw;min-width:0;max-width:none;width:84cqw}
+.al .ai{width:3.4em;display:grid;place-items:center;background:var(--c);color:#111;flex:none}
+.al .ai svg{width:1.6em;height:1.6em;stroke-width:2.4;animation:ring2 1.4s infinite}
+.al .at{padding:.6em 1em .75em}
+.al .at b{display:block;font-size:.78em;color:var(--c);font-weight:800;margin-bottom:.1em}
+.al .at p{margin:0;font-weight:700;line-height:1.25}
+.al s{position:absolute;left:0;bottom:0;height:3px;background:var(--c);width:100%;animation:drain 9s linear both;text-decoration:none}
+.al.out{animation:up .5s ease forwards}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes up{to{opacity:0;transform:translateY(-30px)}}
+@keyframes ring2{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+</style>
+
+<section class="main"><div class="wrap"><div class="grid">
+  <div>
+    <div class="stage" id="stage">
+      <svg class="chart" id="chart" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="sym" id="sym">GC1! · 4H <small>Gold futures</small></div>
+      <div class="safe" style="left:2%;right:2%;top:1.5%;height:5%">TikTok LIVE header</div>
+      <div class="safe" style="right:1.5%;top:47%;width:14%;height:38%">gift / like</div>
+      <div class="safe" style="left:2%;right:18%;bottom:2%;height:30%">comments</div>
+      <div class="ovl" id="ovl">
+        <div class="zone z-live" id="z-live"></div>
+        <div class="zone z-promo" id="z-promo"><div class="stack" id="pstack"></div></div>
+        <div class="zone z-ask" id="z-ask"></div>
+        <div class="zone z-disc" id="z-disc"></div>
+        <div class="zone z-name" id="z-name"></div>
+        <div class="zone z-side" id="z-side"></div>
+        <div class="zone z-alert" id="z-alert"></div>
+        <div class="zone z-tick" id="z-tick"></div>
+      </div>
+    </div>
+    <p class="note">This chart is a made-up sample. In TikTok mode the dashed boxes show where TikTok's buttons and comments sit.</p>
+  </div>
+
+  <aside class="panel">
+    <div class="big"><button id="hideAll">Hide all · H</button><button id="next" class="alt">Next · N</button></div>
+    <div><h3>Which live?</h3><div class="chips" id="preset"></div><p class="msg" id="presetNote"></p></div>
+    <div><h3>Platform</h3><div class="chips" id="mode"><button data-v="wide">YouTube 16:9</button><button data-v="tall">TikTok 9:16</button></div></div>
+    <div><h3>Language</h3><div class="chips" id="lang"><button data-v="en">English</button><button data-v="am">አማርኛ</button><button data-v="mix">Both</button></div></div>
+    <div><h3>Show / hide one group</h3><div class="tog" id="groupsOn"></div></div>
+    <div><h3>Floating window for screen share</h3><div class="big"><button id="pip" class="alt">Pop out labels</button></div><p class="msg" id="pipMsg">Works in Chrome when this file is opened from your Desktop.</p></div>
+    <button id="play" style="border:0;background:none;padding:0;color:var(--mute);text-align:left;font-size:13px;text-decoration:underline">Pause the preview</button>
+  </aside>
+</div></div></section>
+
+<style>
+.sec{padding:40px 0}
+.sec h2{font-size:clamp(26px,3.2vw,36px);font-weight:800;color:var(--navy)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sec h2{color:#9fa6ff}}
+:root[data-theme=dark] .sec h2{color:#9fa6ff}
+.sec>.wrap>p{max-width:74ch;margin:8px 0 22px}
+.links{display:grid;gap:8px}
+.lk{display:grid;grid-template-columns:minmax(0,1.1fr) 120px minmax(0,2fr) auto;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.lk b{font-size:15px}
+.lk em{font-style:normal;color:var(--mute);font-size:13px}
+.lk code{font:12px monospace;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lk button{border:0;border-radius:8px;background:var(--navy);color:#fff;padding:8px 12px;font-weight:700;font-size:13px;min-height:38px}
+@media(max-width:700px){.lk{grid-template-columns:minmax(0,1fr) auto}.lk code,.lk em{grid-column:1/-1}}
+</style>
+<section class="sec" style="background:var(--soft)"><div class="wrap">
+  <h2>One link per label group</h2>
+  <p>Add each one in OBS as a <b>Browser Source</b> and in TikTok LIVE Studio as a <b>Link</b> source. Then you can drag, resize and turn off each group by itself (OBS: eye icon or a hotkey; LIVE Studio: eye icon). The sizes are double resolution, so text stays sharp when you shrink it down. When I update the file, each app picks up the change after a Refresh.</p>
+  <div class="chips" id="linkMode" style="margin-bottom:12px"><button data-v="wide">Links for OBS / YouTube</button><button data-v="tall">Links for TikTok LIVE Studio</button></div>
+  <div class="links" id="links"></div>
+</div></section>
+
+<style>
+.styles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.sty{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}
+.sty .demo{height:160px;background:#e9ebf3;display:grid;place-items:center;position:relative;overflow:hidden;container-type:inline-size;padding:10px}
+.sty .demo>*{font-size:13px!important}
+.sty .demo .side{font-size:22px!important;position:absolute;right:0}
+.sty .demo .tick{position:absolute;left:0;right:0;bottom:18px;height:30px}
+.sty .demo .al{min-width:0;max-width:250px;animation:none}
+.sty h3{font-size:17px;padding:12px 14px 2px}
+.sty p{margin:0;padding:0 14px 14px;font-size:14px;color:var(--mute)}
+</style>
+<section class="sec"><div class="wrap">
+  <h2>Label styles</h2>
+  <p>Each group has a style of its own. The risk warning has two looks: the small shield that's always on screen, and a big warning card (alerts) that appears from time to time.</p>
+  <div class="styles" id="styles"></div>
+</div></section>
+
+<style>
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px}
+.grp{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg)}
+.grp h3{margin:0 0 4px;font-size:19px}
+.grp>p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.grp ol{list-style:none;margin:0;padding:0}
+.grp li{display:grid;grid-template-columns:3.2em 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+.grp li code{font:700 13px "Plus Jakarta Sans";background:var(--navy);color:#fff;border-radius:6px;padding:2px 0;text-align:center;align-self:start}
+.grp li .am{display:block;color:var(--mute);font-size:14px}
+.grp li .tk{display:inline-block;font-size:11px;font-weight:700;color:var(--orange);margin-left:6px}
+</style>
+<section class="sec" style="background:var(--soft)"><div class="wrap">
+  <h2>Every label, numbered</h2>
+  <p>Send feedback like "P3 keep, K4 change, X2 remove". Labels marked "not on TikTok" skip themselves in TikTok mode. No prices, deposits, broker names or NLM strategy content anywhere.</p>
+  <div class="groups" id="groups"></div>
+</div></section>
+
+<script>
+{
+const P_={shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16h.01"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v4.5M12 17.5h.01"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',book:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21a2 2 0 012-2h13"/>',journal:'<path d="M5 3h12a2 2 0 012 2v14a2 2 0 01-2 2H5z"/><path d="M9 8h6M9 12h6M9 16h4"/>',replay:'<path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5"/><path d="M10 9l5 3-5 3z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',bell:'<path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 004 0"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',chat:'<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',coffee:'<path d="M4 8h13v5a6 6 0 01-6 6h-1a6 6 0 01-6-6z"/><path d="M17 10h2a2 2 0 010 4h-2M8 2v3M12 2v3"/>',megaphone:'<path d="M3 11v3l12 5V6z"/><path d="M15 8a4 4 0 010 8M6 14l1 6h3l-1-5"/>',chart:'<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>'};
+const I=n=>'<svg class="i" viewBox="0 0 24 24">'+(P_[n]||P_.info)+'</svg>';
+
+const L={
+disc:{n:'D · Risk shield',d:'Always on, bottom left. Every 20 seconds it opens into a full sentence for 8 seconds, then closes back down.',k:'1',sz:[1800,130],items:[
+ {id:'D1',en:'This content is for educational purposes only',am:'ይህ ይዘት ለትምህርት ብቻ ነው'},
+ {id:'D2',en:'This is not financial advice. Do your own research',am:'ይሄ financial advice አይደለም። የራስህን research አድርግ'},
+ {id:'D3',en:'Trading involves risk. Only risk what you can afford to lose',am:'Trading risk አለው። ልታጣ የምትችለውን ብቻ risk አድርግ'},
+ {id:'D4',en:'Past results do not guarantee future results',am:'ያለፈ ውጤት ለወደፊቱ ዋስትና አይሆንም'},
+ {id:'D5',en:'No signals here. We teach you to read the chart yourself',am:'እዚህ signal የለም። chart ራስህ እንድታነብ እናስተምርሃለን'}]},
+promo:{n:'P · Product cards',d:'Top left, with icons. A new card every 7 seconds; the old ones fall back behind it.',k:'2',sz:[1200,480],items:[
+ {id:'P1',ic:'phone',tag:'NEW',t:'Trade Insight app',en:'The full Academy on your phone. Now on Google Play.',am:'ሙሉ Academy በስልክህ። Google Play ላይ ፈልገው።',f:'Search "Trade Insight"'},
+ {id:'P2',ic:'book',tag:'FREE',t:'Free Academy',en:'All courses, beginner to advanced. 100% free.',am:'ሁሉም courses፣ ከጀማሪ እስከ advanced። 100% free።',f:'Link in bio'},
+ {id:'P3',ic:'journal',tag:'TOOL',t:'Trading Journal',en:'Record every trade and see your own mistakes.',am:'እያንዳንዱን trade መዝግብ፣ የራስህን ስህተት እይ።',f:'In the Trade Insight app'},
+ {id:'P4',ic:'replay',tag:'TOOL',t:'Backtesting Lab',en:'Replay the market candle by candle and practise.',am:'ማርኬቱን candle በ candle replay አድርገህ ተለማመድ።',f:'In the Trade Insight app'},
+ {id:'P5',ic:'target',tag:'TOOL',t:'Trading Plan',en:'Write your daily plan before you open a trade.',am:'trade ከመክፈትህ በፊት የዕለት plan ጻፍ።',f:'In the Trade Insight app'},
+ {id:'P6',ic:'bell',tag:'ALERT',t:'Smart key level alerts',en:'Get an alert when price reaches your planned level.',am:'ዋጋው ያቀድከው level ሲደርስ alert ይመጣልሃል።',f:'For Academy students'},
+ {id:'P7',ic:'globe',tag:'LIVE',t:'Market sessions clock',en:'See which session is open right now.',am:'አሁን የትኛው session እንደተከፈተ እይ።',f:'tradeinsightnlm.com',web:1},
+ {id:'P8',ic:'user',tag:'ACADEMY',t:'DISC trader profile',en:'Know your trading personality.',am:'የtrading ማንነትህን እወቅ።',f:'For Academy members'},
+ {id:'P9',ic:'chat',tag:'WEEKLY',t:'Bootcamp Q&A',en:'Bring your questions every Saturday night.',am:'ዘወትር ቅዳሜ ማታ ጥያቄህን ይዘህ ና።',f:'Every Saturday'},
+ {id:'P10',ic:'calendar',tag:'WEEKLY',t:'Sunday outlook',en:'The week ahead for Gold, every Sunday.',am:'የሚመጣው ሳምንት Gold፣ ዘወትር እሁድ።',f:'Every Sunday'}]},
+alert:{n:'K · Alerts',d:'Drops in from the top, colour-coded by type: amber risk, red news, blue session, green reminder, purple break. 9 seconds each, every 30 seconds. Session alerts fire on their own 10 minutes before London and New York open.',k:'3',sz:[1800,300],items:[
+ {id:'K1',ty:'risk',en:'Leverage magnifies losses as well as gains. Protect your capital.',am:'Leverage ትርፍንም ኪሳራንም ያሳድጋል። capitalህን ጠብቅ።'},
+ {id:'K2',ty:'risk',en:'Never trade money you need for rent, school fees or food.',am:'ለቤት ኪራይ፣ ለትምህርት ቤት ወይም ለምግብ የሚያስፈልግህን ገንዘብ trade አታድርግ።'},
+ {id:'K3',ty:'news',en:'High-impact news soon. Spreads can widen; be careful with entries.',am:'ትልቅ news እየመጣ ነው። spread ሊሰፋ ይችላል፤ entry ስትገባ ተጠንቀቅ።'},
+ {id:'K4',ty:'remind',en:'Stop loss on every trade. No exceptions.',am:'በእያንዳንዱ trade stop loss አድርግ። ምንም ልዩነት የለም።'},
+ {id:'K5',ty:'remind',en:'One good trade beats ten rushed ones.',am:'አንድ ጥሩ trade ከአስር የተቻኮሉ trades ይበልጣል።'},
+ {id:'K6',ty:'break',en:'Short break. Back in 5 minutes.',am:'አጭር እረፍት። በ5 ደቂቃ እንመለሳለን።',manual:1},
+ {id:'K7',ty:'session',auto:'london',en:'London opens in 10 minutes',am:'London በ10 ደቂቃ ይከፈታል'},
+ {id:'K8',ty:'session',auto:'ny',en:'New York opens in 10 minutes',am:'New York በ10 ደቂቃ ይከፈታል'}]},
+side:{n:'X · Side callouts',d:'Big text slides in from the right edge, stays 6 seconds, then slides out. Every 18 seconds.',k:'4',sz:[1600,240],items:[
+ {id:'X1',en:'100% FREE Academy',am:'100% FREE Academy',s:'Link in bio'},
+ {id:'X2',en:'New: Trade Insight app',am:'አዲስ፦ Trade Insight app',s:'Google Play'},
+ {id:'X3',en:'Practise first. Risk later.',am:'መጀመሪያ ተለማመድ፣ ከዚያ risk',s:'Backtesting Lab'},
+ {id:'X4',en:'No plan, no trade',am:'plan ከሌለህ trade የለም',s:'Trading Plan'},
+ {id:'X5',en:'Journal every trade',am:'እያንዳንዱን trade መዝግብ',s:'Trading Journal'},
+ {id:'X6',en:'Risk 1% per trade',am:'በአንድ trade 1% ብቻ risk',s:'Risk management'},
+ {id:'X7',en:'Follow for the next live',am:'ለቀጣዩ LIVE follow አድርግ',s:'@tradeinsightnlm'}]},
+ask:{n:'Q · Audience questions',d:'Orange bubble with a chat icon. The line at its bottom counts down. Every 13 seconds.',k:'5',sz:[1200,300],items:[
+ {id:'Q1',en:'Where is Gold going next? Comment UP or DOWN',am:'Gold ቀጥሎ ወዴት ይሄዳል? UP ወይም DOWN ብለህ comment አድርግ'},
+ {id:'Q2',en:'Where are you watching from?',am:'ከየት ሆነህ ነው የምትከታተለው?'},
+ {id:'Q3',en:'Which session do you trade: London or New York?',am:'በየትኛው session ነው የምትሰራው? London ወይስ New York?'},
+ {id:'Q4',en:'Do you journal your trades? YES or NO',am:'trades ትመዘግባለህ? YES ወይስ NO?'},
+ {id:'Q5',en:'Biggest mistake: FOMO, overtrading or no stop loss?',am:'ትልቁ ስህተትህ የቱ ነው? FOMO፣ overtrading ወይስ stop loss አለማድረግ?'},
+ {id:'Q6',en:'Comment APP and I will show you the Trade Insight app',am:'APP ብለህ comment አድርግ፤ Trade Insight app አሳይሃለሁ'},
+ {id:'Q7',en:'How long have you been trading? Comment the years',am:'ስንት ዓመት trade አደረግክ? ዓመቱን comment አድርግ'},
+ {id:'Q8',en:'Which do you trade most: Gold, US30 or EURUSD?',am:'በብዛት የምትሰራው የቱን ነው? Gold፣ US30 ወይስ EURUSD?'},
+ {id:'Q9',en:'Did you take a trade today? Comment the result',am:'ዛሬ trade ገብተሃል? ውጤቱን comment አድርግ'},
+ {id:'Q10',en:'Rate today’s live from 1 to 10',am:'የዛሬውን LIVE ከ1 እስከ 10 ስጠው'}]},
+live:{n:'S · Live status',d:'Black chip. Changes with the show you picked; includes live session countdowns.',k:'6',sz:[1000,110],items:[]},
+tick:{n:'T · Ticker strip',d:'Runs along the bottom without stopping. YouTube only.',k:'7',sz:[3840,140],items:[
+ {id:'T1',en:'Trade Insight Academy · all courses free',am:'Trade Insight Academy · ሁሉም courses free'},
+ {id:'T2',en:'Trade Insight app · Google Play',am:'Trade Insight app · Google Play'},
+ {id:'T3',en:'Trading Journal · Backtesting Lab · Trading Plan',am:'Trading Journal · Backtesting Lab · Trading Plan'},
+ {id:'T4',en:'Educational purposes only · Trading involves risk',am:'ለትምህርት ብቻ · Trading risk አለው'},
+ {id:'T5',en:'Live every week: Tue & Fri New York · Wed backtest · Sat Q&A · Sun outlook',am:'በየሳምንቱ LIVE፦ ማክሰኞ እና ዓርብ New York · ረቡዕ backtest · ቅዳሜ Q&A · እሁድ outlook'}]},
+name:{n:'N · Name bar',d:'Wipes in for 8 seconds every 2 minutes. YouTube only.',k:'8',sz:[1200,200],items:[
+ {id:'N1',en:'Molla Adera|Founder, Trade Insight · @tradeinsightnlm',am:'Molla Adera|የTrade Insight መስራች · @tradeinsightnlm'}]}};
+
+const AT={risk:{c:'#FFB020',ic:'warn',en:'Risk warning',am:'የrisk ማስጠንቀቂያ'},news:{c:'#E5293B',ic:'megaphone',en:'News alert',am:'የnews ማስጠንቀቂያ'},session:{c:'#3B82F6',ic:'clock',en:'Session',am:'Session'},remind:{c:'#22C55E',ic:'check',en:'Reminder',am:'ማስታወሻ'},break:{c:'#A855F7',ic:'coffee',en:'Break',am:'እረፍት'}};
+
+const P={
+ ny:{n:'New York live',d:'Tuesday and Friday. Gold Analysis with the New York countdown.',on:'disc promo alert side ask live tick name',live:[
+  {id:'S1',en:'LIVE · Gold Analysis',am:'LIVE · Gold Analysis'},{id:'S2',cd:'ny'},
+  {id:'S3',en:'Learned something? Tap like',am:'አንድ ነገር ከተማርክ like አድርግ'},{id:'S4',en:'Share this live with a trader friend',am:'ይሄን LIVE ለtrader ጓደኛህ share አድርግ'}]},
+ bt:{n:'Backtest live',d:'Wednesday night. Practice on past charts; Backtesting Lab leads the promos.',on:'disc promo alert side ask live tick name',first:['P4','X3','K5'],live:[
+  {id:'S5',en:'LIVE · Backtesting session',am:'LIVE · Backtesting session'},{id:'S6',en:'Tonight we practise on past charts',am:'ዛሬ ማታ ባለፉ charts ላይ እንለማመዳለን'},
+  {id:'S3',en:'Learned something? Tap like',am:'አንድ ነገር ከተማርክ like አድርግ'}]},
+ qa:{n:'Bootcamp Q&A',d:'Saturday night. More questions, fewer promos.',on:'disc alert ask live side name',first:['X7'],live:[
+  {id:'S7',en:'LIVE · Bootcamp Q&A',am:'LIVE · Bootcamp Q&A'},{id:'S8',en:'Ask your question in the comments',am:'ጥያቄህን comment ላይ ጻፍ'}]},
+ out:{n:'Sunday outlook',d:'Sunday. The week ahead for Gold; Trading Plan leads the promos.',on:'disc promo alert side ask live tick name',first:['P5','X4','K3'],live:[
+  {id:'S9',en:'LIVE · Weekly Gold outlook',am:'LIVE · Weekly Gold outlook'},{id:'S10',en:'The week ahead: key levels and news',am:'የሚመጣው ሳምንት፦ key levels እና news'},
+  {id:'S4',en:'Share this live with a trader friend',am:'ይሄን LIVE ለtrader ጓደኛህ share አድርግ'}]},
+ zoom:{n:'Academy Zoom class',d:'For students. Risk shield, alerts and name bar only, no promos.',on:'disc alert name live',live:[
+  {id:'S11',en:'Academy class · Trade Insight',am:'Academy class · Trade Insight'}]}};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let saved={};try{saved=JSON.parse(localStorage.getItem('tiLabels3')||'{}')}catch(e){}
+const st=Object.assign({mode:'wide',lang:'en',preset:'ny',shown:true,on:true,groups:null,linkMode:'wide'},saved);
+const h=location.hash.slice(1).split('-');const OV=h[0]==='overlay';let ONE=null;
+if(OV){if(h[1])st.mode=h[1];if(h[2]&&P[h[2]])st.preset=h[2];if(h[3])st.lang=h[3];st.groups=null;if(h[4]&&L[h[4]])ONE=h[4]}
+function save(){if(OV)return;try{localStorage.setItem('tiLabels3',JSON.stringify({mode:st.mode,lang:st.lang,preset:st.preset,groups:st.groups,linkMode:st.linkMode}))}catch(e){}}
+if(!st.groups)st.groups=P[st.preset].on.split(' ');
+if(ONE)st.groups=[ONE];
+L.live.items=P[st.preset].live;
+
+const T=o=>st.lang==='en'?esc(o.en):st.lang==='am'?esc(o.am):esc(o.en)+'<br>'+esc(o.am);
+const tallSkip={tick:1,name:1};
+function pool(k){let a=L[k].items.filter(o=>!(st.mode==='tall'&&o.web)&&!o.auto&&!o.manual);const f=P[st.preset].first||[];return a.slice().sort((x,y)=>(f.includes(y.id))-(f.includes(x.id)))}
+const idx={disc:0,promo:0,side:0,ask:0,live:0,name:0,alert:0};
+const on=k=>st.groups.includes(k)&&!(st.mode==='tall'&&tallSkip[k]&&!ONE);
+const pick=k=>{const p=pool(k);return p[idx[k]%p.length]};
+
+function tz(zone){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));return (+p.hour%24)*3600+(+p.minute)*60+(+p.second)}
+const SES={ny:{z:'America/New_York',o:8*3600,c:17*3600,n:'New York'},london:{z:'Europe/London',o:8*3600,c:16.5*3600,n:'London'}};
+function cd(k){const S=SES[k],s=tz(S.z),f=n=>String(n).padStart(2,'0');
+  if(s>=S.o&&s<S.c)return S.n+(st.lang==='am'?' session <em>ተከፍቷል</em>':' session <em>is open</em>');
+  const d=(S.o-s+86400)%86400;return S.n+(st.lang==='am'?' ሊከፈት ':' opens in ')+'<em>'+f(d/3600|0)+':'+f(d%3600/60|0)+':'+f(d%60)+'</em>'}
+function minsTo(k){const S=SES[k];return Math.round(((S.o-tz(S.z))+86400)%86400/60)}
+
+function shieldHTML(){return '<div class="shield" id="shield"><span class="sb">'+I('shield')+'</span><span class="sh">'+(st.lang==='am'?'ለትምህርት ብቻ':'Education only')+'</span><span class="lg"></span><s></s></div>'}
+const R={
+ disc:()=>{const z=$('#z-disc');if(!z.firstChild)z.innerHTML=shieldHTML();const sh=$('#shield');sh.querySelector('.lg').innerHTML='<b>'+(st.lang==='am'?'ማስታወሻ':'Risk notice')+'</b>'+T(pick('disc'));sh.classList.remove('open');void sh.offsetWidth;sh.classList.add('open');clearTimeout(R.dt);R.dt=setTimeout(()=>sh.classList.remove('open'),8000)},
+ ask:()=>$('#z-ask').innerHTML='<span class="ask pop"><span class="qi">'+I('chat')+'</span><span style="margin:0;font-size:1em;opacity:1"><span>'+(st.lang==='am'?'ጥያቄ አለኝ':'Question for you')+'</span>'+T(pick('ask'))+'</span><s></s></span>',
+ live:()=>{const o=pick('live');$('#z-live').innerHTML='<span class="live fade"><span class="dot"></span><span>'+(o.cd?cd(o.cd):T(o))+'</span></span>'},
+ promo:()=>pushCard($('#pstack'),pick('promo')),
+ side:()=>{const o=pick('side'),z=$('#z-side');z.innerHTML='<div class="side"><u></u><div>'+T(o)+'<small>'+esc(o.s)+'</small></div></div>';const e=z.firstChild;requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('in')));setTimeout(()=>e.classList.remove('in'),6500)},
+ name:()=>{const o=L.name.items[0],[a,b]=(st.lang==='am'?o.am:o.en).split('|');$('#z-name').innerHTML='<div class="name"><div>'+esc(a)+'</div><p>'+esc(b)+'</p></div>';setTimeout(()=>{$('#z-name').innerHTML=''},8500)},
+ alert:o=>{o=o||pick('alert');$('#z-alert').innerHTML=alertHTML(o);clearTimeout(R.at);R.at=setTimeout(()=>{const e=$('#z-alert .al');if(e)e.classList.add('out')},9000)},
+ tick:()=>$('#z-tick').innerHTML='<div class="tick"><b>Trade Insight</b><span>'+L.tick.items.map(o=>T(o).replace('<br>',' · ')).join('<i>•</i>')+'</span></div>'};
+function alertHTML(o){const a=AT[o.ty];return '<div class="al" style="--c:'+a.c+'"><span class="ai">'+I(a.ic)+'</span><span class="at"><b>'+(st.lang==='am'?a.am:a.en)+'</b><p>'+T(o)+'</p></span><s></s></div>'}
+function cardHTML(o){return '<span class="ic">'+I(o.ic)+'</span><span><span class="tag">'+esc(o.tag)+'</span><b>'+esc(o.t)+'</b></span><p>'+T(o)+'</p><small>'+esc(o.f)+'</small>'}
+function pushCard(box,o){const c=document.createElement('div');c.className='card enter';c.innerHTML=cardHTML(o);box.prepend(c);[...box.children].forEach((n,i)=>{if(i>2)n.remove();else if(i)n.dataset.i=i});requestAnimationFrame(()=>requestAnimationFrame(()=>{c.classList.remove('enter');c.dataset.i=0}))}
+
+function apply(){
+  $('#stage').classList.toggle('tall',st.mode==='tall'&&!ONE);
+  $('#stage').classList.toggle('tick-on',on('tick'));
+  for(const k of Object.keys(R))if($('#z-'+k))$('#z-'+k).classList.toggle('off',!on(k));
+  $('#ovl').classList.toggle('hidden',!st.shown);
+  if(OV)return;
+  for(const [id,key] of [['#mode','mode'],['#lang','lang'],['#preset','preset'],['#linkMode','linkMode']])[...$(id).children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===st[key]));
+  $('#presetNote').textContent=P[st.preset].d;
+  $('#groupsOn').querySelectorAll('input').forEach(i=>{i.checked=st.groups.includes(i.value);i.disabled=st.mode==='tall'&&!!tallSkip[i.value]});
+  $('#hideAll').textContent=st.shown?'Hide all · H':'Show all · H';$('#hideAll').classList.toggle('off',!st.shown);
+  links();draw();save();
+}
+function all(){$('#pstack').innerHTML='';$('#z-side').innerHTML='';$('#z-disc').innerHTML='';for(const k of ['promo','ask','live','tick'])R[k]();setTimeout(R.disc,1500);setTimeout(R.side,2500);setTimeout(()=>R.alert(),3500);setTimeout(R.name,4500);pipShow()}
+function next(){for(const k of ['disc','promo','ask','live','side','alert']){idx[k]++;R[k]()}pipStep()}
+
+let t=0,fired={};
+setInterval(()=>{
+  if(!st.on)return;t++;
+  if(t%20===0){idx.disc++;R.disc()}
+  if(t%7===0){idx.promo++;R.promo()}
+  if(t%13===0){idx.ask++;R.ask()}
+  if(t%9===0){idx.live++;R.live()}else if(pick('live').cd)R.live();
+  if(t%18===0){idx.side++;R.side()}
+  if(t%120===0)R.name();
+  for(const k of ['london','ny']){const m=minsTo(k),key=k+new Date().toDateString();if(m===10&&!fired[key]&&on('alert')){fired[key]=1;R.alert(L.alert.items.find(o=>o.auto===k))}}
+  if(t%30===0){idx.alert++;R.alert()}
+  if(t%6===0)pipStep();
+  if(!OV){if(t%5===0){demoI++;pushCard($('#demoStack'),L.promo.items[demoI%4+1])}if(t%8===0)$('#demoSide').classList.toggle('in');if(t%6===0)$('#demoShield').classList.toggle('open')}
+},1000);
+
+/* controls */
+function seg(id,key){$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[key]=b.dataset.v;if(key==='preset'){st.groups=P[st.preset].on.split(' ');L.live.items=P[st.preset].live;idx.live=0}apply();if(key!=='linkMode')all()})}
+function toggleGroup(k){st.groups=st.groups.includes(k)?st.groups.filter(x=>x!==k):[...st.groups,k];apply();if(on(k)&&R[k])R[k]()}
+function toggleAll(){st.shown=!st.shown;apply();pipShow()}
+function links(){
+  const base=location.href.split('#')[0],m=st.linkMode;
+  $('#links').innerHTML=Object.entries(L).filter(([k])=>!(m==='tall'&&tallSkip[k])).map(([k,g])=>{const u=base+'#overlay-'+m+'-'+st.preset+'-'+st.lang+'-'+k,sz=g.sz;return '<div class="lk"><b>'+esc(g.n)+'</b><em>'+sz[0]+' × '+sz[1]+'</em><code>'+esc(u)+'</code><button data-u="'+esc(u)+'">Copy</button></div>'}).join('');
+}
+if(!OV){
+  $('#preset').innerHTML=Object.entries(P).map(([k,p])=>'<button data-v="'+k+'">'+esc(p.n)+'</button>').join('');
+  $('#groupsOn').innerHTML=Object.entries(L).map(([k,g])=>'<label><input type="checkbox" value="'+k+'"> '+esc(g.n)+' <kbd>'+g.k+'</kbd></label>').join('');
+  seg('#mode','mode');seg('#lang','lang');seg('#preset','preset');seg('#linkMode','linkMode');
+  $('#groupsOn').addEventListener('change',e=>toggleGroup(e.target.value));
+  $('#hideAll').addEventListener('click',toggleAll);
+  $('#next').addEventListener('click',next);
+  $('#play').addEventListener('click',e=>{st.on=!st.on;e.currentTarget.textContent=st.on?'Pause the preview':'Play the preview'});
+  $('#pip').addEventListener('click',popout);
+  $('#links').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.u);b.textContent='Copied'}catch(x){b.textContent='Select & copy'}setTimeout(()=>b.textContent='Copy',2000)});
+}
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,select,textarea')||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key.toLowerCase();
+  if(k==='h')toggleAll();else if(k==='n')next();else if(k==='b')R.alert(L.alert.items.find(o=>o.manual));
+  else{const g=Object.entries(L).find(([,v])=>v.k===k);if(g)toggleGroup(g[0])}
+});
+
+/* pop-out */
+let pw=null,pi=0;
+const pipItems=()=>[...(on('disc')?pool('disc').map(o=>['Risk notice',T(o)]):[]),...(on('promo')?pool('promo').map(o=>[o.t,T(o)]):[]),...(on('alert')?pool('alert').map(o=>[st.lang==='am'?AT[o.ty].am:AT[o.ty].en,T(o)]):[]),...(on('ask')?pool('ask').map(o=>[st.lang==='am'?'ጥያቄ':'Question',T(o)]):[])];
+function pipStep(){if(!pw)return;pi++;pipShow()}
+function pipShow(){if(!pw)return;const it=pipItems(),b=pw.document.getElementById('pb');if(!it.length||!st.shown){b.innerHTML='<div class="pp off">Hidden · click to show</div>';return}const [a,x]=it[pi%it.length];b.innerHTML='<div class="pp fade"><u></u><div><small>'+esc(a)+'</small>'+x+'</div></div>'}
+async function popout(){
+  if(!('documentPictureInPicture' in window)){$('#pipMsg').textContent='This browser blocks the pop-out. Open the file from your Desktop in Chrome or Edge.';return}
+  try{pw=await documentPictureInPicture.requestWindow({width:560,height:130})}catch(e){$('#pipMsg').textContent='The pop-out was blocked here. Open the file from your Desktop in Chrome or Edge.';return}
+  document.head.querySelectorAll('link[rel=stylesheet],style').forEach(n=>pw.document.head.appendChild(n.cloneNode(true)));
+  const s=pw.document.createElement('style');s.textContent='body{margin:0;background:#000080;cursor:pointer;height:100vh;display:grid;align-items:center}.pp{display:flex;align-items:stretch;color:#fff;font:800 22px/1.2 "Plus Jakarta Sans","Noto Sans Ethiopic",sans-serif;padding:0 14px 0 0}.pp u{width:8px;background:#FF6F00;margin-right:14px;text-decoration:none;flex:none}.pp small{display:block;font-size:12px;font-weight:700;color:#ffb27a;margin-bottom:3px}.pp.off{font-size:14px;opacity:.6;padding-left:16px}';
+  pw.document.head.appendChild(s);pw.document.body.innerHTML='<div id="pb"></div>';
+  pw.document.body.addEventListener('click',toggleAll);
+  pw.addEventListener('pagehide',()=>{pw=null});pipShow();
+}
+
+/* sample chart */
+let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+const bars=[];let p=2650;for(let i=0;i<70;i++){const o=p,c=o+(rnd()-.47)*28,hh=Math.max(o,c)+rnd()*12,l=Math.min(o,c)-rnd()*12;bars.push({o,c,h:hh,l});p=c}
+function draw(){
+  const svg=$('#chart');if(!svg||OV)return;const W=svg.clientWidth||1000,H=svg.clientHeight||560;svg.setAttribute('viewBox','0 0 '+W+' '+H);
+  const n=st.mode==='tall'?34:70,b=bars.slice(-n),mx=Math.max(...b.map(x=>x.h)),mn=Math.min(...b.map(x=>x.l));
+  const top=H*(st.mode==='tall'?.3:.2),bot=H*(st.mode==='tall'?.6:.82),y=v=>top+(mx-v)/(mx-mn)*(bot-top),w=W*.9/n,x0=W*.04;
+  svg.innerHTML=b.map((k,i)=>{const col=k.c>=k.o?'#000080':'#FF6F00',x=x0+i*w;return '<line x1="'+(x+w*.4)+'" x2="'+(x+w*.4)+'" y1="'+y(k.h)+'" y2="'+y(k.l)+'" stroke="'+col+'" stroke-width="1.2"/><rect x="'+(x+w*.1)+'" width="'+(w*.6)+'" y="'+Math.min(y(k.o),y(k.c))+'" height="'+Math.max(1.5,Math.abs(y(k.o)-y(k.c)))+'" fill="'+col+'"/>'}).join('')+'<line x1="0" x2="'+W+'" y1="'+y(b[n-1].c)+'" y2="'+y(b[n-1].c)+'" stroke="#000080" stroke-dasharray="4 4" opacity=".5"/>';
+}
+const ro=new ResizeObserver(draw);ro.observe($('#chart'));
+
+/* overlay mode */
+if(OV){
+  let css='html,body{background:transparent!important;overflow:hidden!important}header,.sec,.panel,.note,#chart,#sym,.safe{display:none!important}.main{background:none!important;padding:0!important}.main .wrap{max-width:none!important;padding:0!important}.grid{display:block!important}.stage,.stage.tall{background:transparent!important;box-shadow:none!important;border-radius:0!important;max-width:none!important;width:100vw!important;height:100vh!important;aspect-ratio:auto!important;margin:0!important}';
+  if(ONE){
+    /* one group per source: draw it on a fixed 1920-wide design canvas, then zoom to fill the source */
+    const g=L[ONE],dw=1920,zf=()=>String(innerWidth/(g.sz[0]/2));
+    css+='.stage,.stage.tall{width:'+dw+'px!important;height:2000px!important}.zone{left:'+(ONE==='side'||ONE==='tick'?'0':'12px')+'!important;right:auto!important;top:12px!important;bottom:auto!important;transform:none!important;text-align:left!important}.z-tick{left:0!important;right:0!important;top:0!important}'+(ONE==='side'?'.z-side{width:'+(g.sz[0]/2)+'px!important;display:flex!important;justify-content:flex-end!important}':'')+'.tall .z-name,.tall .z-tick{display:block!important}';
+    document.documentElement.style.zoom=zf();addEventListener('resize',()=>{document.documentElement.style.zoom=zf()});
+  }
+  const s=document.createElement('style');s.textContent=css;document.body.appendChild(s);
+}
+
+/* lists, styles, demos */
+let demoI=0;
+if(!OV){
+  const lives=[];Object.values(P).forEach(p=>p.live.forEach(o=>{if(!lives.find(x=>x.id===o.id))lives.push(o)}));
+  const rows=(items)=>items.map(o=>{const en=o.cd?(o.cd==='ny'?'New York':'London')+' opens in 02:14:09 (live countdown)':(o.en||'').replace('|',' — '),am=o.cd?'ሊከፈት 02:14:09':(o.am||'').replace('|',' — ');const ty=o.ty?'<i style="color:'+AT[o.ty].c+';font-style:normal;font-weight:800">'+AT[o.ty].en+'</i> · ':'';const ex=o.auto?' <span class="tk">fires on its own</span>':o.manual?' <span class="tk">press B</span>':'';return '<li><code>'+o.id+'</code><span>'+ty+(o.t?'<b>'+esc(o.t)+'</b> — ':'')+esc(en)+(o.s?' <i style="color:var(--mute)">('+esc(o.s)+')</i>':'')+(o.web?'<span class="tk">not on TikTok</span>':'')+ex+'<span class="am">'+esc(am)+'</span></span></li>'}).join('');
+  $('#groups').innerHTML=Object.entries(L).map(([k,g])=>'<div class="grp"><h3>'+esc(g.n)+'</h3><p>'+esc(g.d)+'</p><ol>'+rows(k==='live'?lives:g.items)+'</ol></div>').join('')
+   +'<div class="grp"><h3>Show presets</h3><p>Each live type has its own set of labels.</p><ol>'+Object.values(P).map(p=>'<li><code style="background:var(--orange)">'+esc(p.n.split(' ')[0])+'</code><span><b>'+esc(p.n)+'</b> — '+esc(p.d)+'</span></li>').join('')+'</ol></div>';
+  const S=[
+   ['A · Risk shield','<div class="shield open" id="demoShield"><span class="sb">'+I('shield')+'</span><span class="sh">Education only</span><span class="lg"><b>Risk notice</b>Not financial advice</span></div>','The disclaimer has a look all its own: a small amber shield that opens into a sentence and closes again.'],
+   ['B · Cards with icons','<div class="stack" style="width:240px;height:96px" id="demoStack"></div>','Each product has its own icon. The new card slides in on top.'],
+   ['K · Alert banner',alertHTML(L.alert.items[0]).replace('class="al"','class="al" style="--c:#FFB020"'),'Five colours: amber risk, red news, blue session, green reminder, purple break.'],
+   ['K · News alert',alertHTML(L.alert.items[2]),'Before high-impact news. The line underneath counts down.'],
+   ['K · Session alert',alertHTML({ty:'session',en:'London opens in 10 minutes',am:''}),'Fires by itself 10 minutes before London and New York open.'],
+   ['C · Question bubble','<span class="ask"><span class="qi">'+I('chat')+'</span><span style="margin:0;font-size:1em;opacity:1"><span>Question for you</span>Where is Gold going next?</span></span>','Comes with a chat icon, so people comment.'],
+   ['G · Side slide','<div class="side in" id="demoSide"><u></u><div>100% FREE Academy<small>Link in bio</small></div></div>','The biggest text, sliding in from the edge.'],
+   ['D · Live chip','<span class="live"><span class="dot"></span>New York opens in <em>00:42:10</em></span>','A live session countdown.'],
+   ['E · Ticker','<div class="tick"><b>Trade Insight</b><span>Free Academy<i>•</i>Trading Journal<i>•</i>Backtesting Lab<i>•</i>Educational purposes only</span></div>','A news-style strip. YouTube only.']];
+  $('#styles').innerHTML=S.map(([a,b,c])=>'<div class="sty"><div class="demo">'+b+'</div><h3>'+a+'</h3><p>'+c+'</p></div>').join('');
+  pushCard($('#demoStack'),L.promo.items[2]);
+}
+apply();all();
+}
+</script>
+</body>
+</html>
