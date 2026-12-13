@@ -427,6 +427,9 @@ document.addEventListener('keydown',e=>{
   else{const g=Object.entries(L).find(([,v])=>v.k===k);if(g)toggleGroup(g[0])}
 });
 
+/* hook for the desktop app */
+if(OV)window.TI={st,R,L,apply,toggleGroup,toggleAll,next,brk:()=>R.alert(L.alert.items.find(o=>o.manual)),setGroups:g=>{st.groups=g;apply()},setShown:v=>{st.shown=v;apply()}};
+
 /* pop-out */
 let pw=null,pi=0;
 const pipItems=()=>[...(on('disc')?pool('disc').map(o=>['Risk notice',T(o)]):[]),...(on('promo')?pool('promo').map(o=>[o.t,T(o)]):[]),...(on('alert')?pool('alert').map(o=>[st.lang==='am'?AT[o.ty].am:AT[o.ty].en,T(o)]):[]),...(on('ask')?pool('ask').map(o=>[st.lang==='am'?'ጥያቄ':'Question',T(o)]):[])];
