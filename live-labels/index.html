@@ -337,7 +337,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 let saved={};try{saved=JSON.parse(localStorage.getItem('tiLabels3')||'{}')}catch(e){}
 const st=Object.assign({mode:'wide',lang:'en',preset:'ny',shown:true,on:true,groups:null,linkMode:'wide'},saved);
 const h=location.hash.slice(1).split('-');const OV=h[0]==='overlay';let ONE=null;
-if(OV){if(h[1])st.mode=h[1];if(h[2]&&P[h[2]])st.preset=h[2];if(h[3])st.lang=h[3];st.groups=null;if(h[4]&&L[h[4]])ONE=h[4]}
+let K=1;if(OV){if(h[1])st.mode=h[1];if(h[2]&&P[h[2]])st.preset=h[2];if(h[3])st.lang=h[3];st.groups=null;if(h[4]&&L[h[4]])ONE=h[4];if(+h[5]>0)K=Math.min(3,+h[5])}
 function save(){if(OV)return;try{localStorage.setItem('tiLabels3',JSON.stringify({mode:st.mode,lang:st.lang,preset:st.preset,groups:st.groups,linkMode:st.linkMode}))}catch(e){}}
 if(!st.groups)st.groups=P[st.preset].on.split(' ');
 if(ONE)st.groups=[ONE];
@@ -462,6 +462,9 @@ if(OV){
     css+='.stage,.stage.tall{width:'+dw+'px!important;height:2000px!important}.zone{left:'+(ONE==='side'||ONE==='tick'?'0':'12px')+'!important;right:auto!important;top:12px!important;bottom:auto!important;transform:none!important;text-align:left!important}.z-tick{left:0!important;right:0!important;top:0!important}'+(ONE==='side'?'.z-side{width:'+(g.sz[0]/2)+'px!important;display:flex!important;justify-content:flex-end!important}':'')+'.tall .z-name,.tall .z-tick{display:block!important}';
     document.documentElement.style.zoom=zf();addEventListener('resize',()=>{document.documentElement.style.zoom=zf()});
   }
+  if(!ONE&&K!==1){const o={disc:'0 100%',live:'100% 100%',promo:'0 0',ask:'100% 0',side:'100% 50%',name:'0 50%',alert:'50% 0'};
+    for(const z in o)css+='.z-'+z+'{transform:'+(z==='alert'&&st.mode!=='tall'?'translateX(-50%) ':'')+'scale('+K+')!important;transform-origin:'+o[z]+'!important}';
+    css+='.z-promo,.z-ask{top:'+(13+(K-1)*10)+'%!important}';css+='.z-tick{width:'+(100/K)+'%!important;transform:scale('+K+');transform-origin:0 100%}.tick-on .z-disc,.tick-on .z-live{bottom:calc(4% + '+(3.6*K)+'cqw)!important}';}
   const s=document.createElement('style');s.textContent=css;document.body.appendChild(s);
 }
 
