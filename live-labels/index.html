@@ -345,7 +345,8 @@ L.live.items=P[st.preset].live;
 
 const T=o=>st.lang==='en'?esc(o.en):st.lang==='am'?esc(o.am):esc(o.en)+'<br>'+esc(o.am);
 const tallSkip={tick:1,name:1};
-function pool(k){let a=L[k].items.filter(o=>!(st.mode==='tall'&&o.web)&&!o.auto&&!o.manual);const f=P[st.preset].first||[];return a.slice().sort((x,y)=>(f.includes(y.id))-(f.includes(x.id)))}
+let DENY=new Set();
+function pool(k){let a=L[k].items.filter(o=>!(st.mode==='tall'&&o.web)&&!o.auto&&!o.manual&&!DENY.has(o.id));const f=P[st.preset].first||[];return a.slice().sort((x,y)=>(f.includes(y.id))-(f.includes(x.id)))}
 const idx={disc:0,promo:0,side:0,ask:0,live:0,name:0,alert:0};
 const on=k=>st.groups.includes(k)&&!(st.mode==='tall'&&tallSkip[k]&&!ONE);
 const pick=k=>{const p=pool(k);return p[idx[k]%p.length]};
@@ -427,8 +428,15 @@ document.addEventListener('keydown',e=>{
   else{const g=Object.entries(L).find(([,v])=>v.k===k);if(g)toggleGroup(g[0])}
 });
 
+/* empty-group guard */
+for(const k of Object.keys(R)){const f=R[k];R[k]=(...a)=>{if(k!=='tick'&&k!=='name'&&!a[0]&&!pool(k).length){const z=$('#z-'+k);if(z&&k!=='promo')z.innerHTML='';else if(z)$('#pstack').innerHTML='';return}try{f(...a)}catch(e){}}}
+const ALERT0=L.alert.items.slice();
 /* hook for the desktop app */
-if(OV)window.TI={st,R,L,apply,toggleGroup,toggleAll,next,brk:()=>R.alert(L.alert.items.find(o=>o.manual)),setGroups:g=>{st.groups=g;apply()},setShown:v=>{st.shown=v;apply()}};
+if(OV)window.TI={st,R,L,apply,toggleGroup,toggleAll,next,brk:()=>R.alert(L.alert.items.find(o=>o.manual)),setGroups:g=>{st.groups=g;apply()},setShown:v=>{st.shown=v;apply()},
+ setDeny:a=>{DENY=new Set(a||[]);for(const k of Object.keys(L))idx[k]=0;$('#pstack').innerHTML='';for(const k of ['disc','promo','ask','live','tick'])R[k]()},
+ setCustom:a=>{L.alert.items=ALERT0.concat((a||[]).map((o,i)=>({id:'C'+(i+1),ty:o.ty||'news',en:o.text,am:o.am||o.text})))},
+ catalog:()=>Object.fromEntries(Object.entries(L).map(([k,g])=>[k,{n:g.n,items:g.items.filter(o=>!o.auto).map(o=>({id:o.id,t:o.t||'',en:o.cd?(o.cd==='ny'?'New York':'London')+' countdown':(o.en||'').replace('|',' · '),ty:o.ty||''}))}])),
+ showNow:id=>{for(const [k,g] of Object.entries(L)){const o=g.items.find(x=>x.id===id);if(!o)continue;if(k==='alert'){R.alert(o);return}if(k==='name'){R.name();return}const p=pool(k),i=p.indexOf(o);if(i>=0){idx[k]=i;R[k]()}return}}};
 
 /* pop-out */
 let pw=null,pi=0;
