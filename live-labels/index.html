@@ -210,6 +210,12 @@ header p{margin:8px 0 0;max-width:74ch;opacity:.88}
 .ses .sh{display:flex;justify-content:space-between;gap:1em;font-weight:800;margin-bottom:.4em}
 .ses .sh span{display:flex;gap:.45em;align-items:center}
 .ses .sh em{font-style:normal;color:#FFB366;font-weight:700}
+.ses .sn{display:flex;align-items:baseline;justify-content:space-between;gap:1em;background:#FF6F00;border-radius:10px;padding:.35em .75em;margin-bottom:.5em}
+.ses .sn span{font-weight:700}
+.ses .sn b{font-size:1.7em;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.ses .sn.hot{animation:pulse 1s infinite}
+.ses li em{font-style:normal;font-weight:800;color:#fff}
+@keyframes pulse{50%{filter:brightness(1.25);transform:scale(1.02)}}
 .ses ul{list-style:none;margin:0;padding:0;display:flex;gap:.4em}
 .ses li{display:grid;grid-template-columns:.7em auto;column-gap:.45em;align-items:center;white-space:nowrap;background:rgba(255,255,255,.07);border-radius:8px;padding:.35em .6em}
 .ses li i{width:.65em;height:.65em;border-radius:50%;background:#8a8fb8}
@@ -440,11 +446,12 @@ const R={
  tick:()=>$('#z-tick').innerHTML='<div class="tick"><b>Trade Insight</b><span>'+L.tick.items.map(o=>T(o).replace('<br>',' · ')).join('<i>•</i>')+'</span></div>'};
 const SS=[['Sydney','Australia/Sydney',7,16],['Tokyo','Asia/Tokyo',9,18],['London','Europe/London',8,16.5],['New York','America/New_York',8,17]];
 function sesHTML(){const now=new Date(),d=now.getUTCDay(),h=now.getUTCHours(),wk=d===6||(d===0&&h<21)||(d===5&&h>=21),am=st.lang==='am';
- const f=x=>{x=Math.max(0,Math.round(x/60));return (x/60|0)+'h '+String(x%60).padStart(2,'0')+'m'};
- const rows=SS.map(([n,z,o,c])=>{const s=tz(z),O=o*3600,C=c*3600,open=!wk&&s>=O&&s<C,t=open?C-s:((O-s)+86400)%86400;
-  return '<li class="'+(open?'op':'')+'"><i></i><b>'+n+'</b><span>'+(wk?(am?'ዝግ':'Closed'):open?(am?'ክፍት · ይዘጋል በ ':'Open · closes in ')+f(t):(am?'ይከፈታል በ ':'Opens in ')+f(t))+'</span></li>'}).join('');
+ const f=x=>{x=Math.max(0,Math.round(x));return String(x/3600|0).padStart(2,'0')+':'+String((x/60|0)%60).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};let nx=null;
+ const rows=SS.map(([n,z,o,c])=>{const s=tz(z),O=o*3600,C=c*3600,open=!wk&&s>=O&&s<C,t=open?C-s:((O-s)+86400)%86400;if(!wk&&(!nx||t<nx.t))nx={t,n,open};
+  return '<li class="'+(open?'op':'')+'"><i></i><b>'+n+'</b><span>'+(wk?(am?'ዝግ':'Closed'):open?(am?'ክፍት · ይዘጋል ':'Open · closes ')+'<em>'+f(t)+'</em>':(am?'ይከፈታል ':'Opens ')+'<em>'+f(t)+'</em>')+'</span></li>'}).join('');
  const addis=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Addis_Ababa',hour:'2-digit',minute:'2-digit'}).format(now);
- return '<div class="ses"><div class="sh"><span>'+I('globe')+'Market sessions</span><em>Addis '+addis+'</em></div><ul>'+rows+'</ul>'+(wk?'<p>'+(am?'ማርኬቱ ቅዳሜና እሁድ ዝግ ነው':'Forex market is closed for the weekend')+'</p>':'')+'</div>'}
+ const big=nx?'<div class="sn'+(nx.t<=300?' hot':'')+'"><span>'+(am?(nx.open?nx.n+' ሊዘጋ':nx.n+' ሊከፈት'):(nx.open?nx.n+' closes in':nx.n+' opens in'))+'</span><b>'+f(nx.t)+'</b></div>':'';
+ return '<div class="ses">'+big+'<div class="sh"><span>'+I('globe')+'Market sessions</span><em>Addis '+addis+'</em></div><ul>'+rows+'</ul>'+(wk?'<p>'+(am?'ማርኬቱ ቅዳሜና እሁድ ዝግ ነው':'Forex market is closed for the weekend')+'</p>':'')+'</div>'}
 function alertHTML(o){const a=AT[o.ty];return '<div class="al" style="--c:'+a.c+'"><span class="ai">'+I(a.ic)+'</span><span class="at"><b>'+(st.lang==='am'?a.am:a.en)+'</b><p>'+T(o)+'</p></span><s></s></div>'}
 function cardHTML(o){return '<span class="ic">'+I(o.ic)+'</span><span><span class="tag">'+esc(o.tag)+'</span><b>'+esc(o.t)+'</b></span><p>'+T(o)+'</p><small>'+esc(o.f)+'</small>'}
 function pushCard(box,o){const c=document.createElement('div');c.className='card enter';c.innerHTML=cardHTML(o);box.prepend(c);[...box.children].forEach((n,i)=>{if(i>2)n.remove();else if(i)n.dataset.i=i});requestAnimationFrame(()=>requestAnimationFrame(()=>{c.classList.remove('enter');c.dataset.i=0}))}
