@@ -467,7 +467,7 @@ setInterval(()=>{
   if(t%20===0){idx.disc++;R.disc()}
   if(t%7===0){idx.promo++;R.promo()}
   if(t%13===0){idx.ask++;R.ask()}
-  if(t%9===0){idx.live++;R.live()}else if(pick('live').cd)R.live();
+  if(t%9===0){idx.live++;R.live()}else if((pick('live')||{}).cd)R.live();
   if(t%18===0){idx.side++;R.side()}
   if(t%120===0)R.name();
   if(t%25===0){idx.soc++;R.soc()}
