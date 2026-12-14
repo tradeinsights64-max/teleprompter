@@ -201,7 +201,17 @@ header p{margin:8px 0 0;max-width:74ch;opacity:.88}
 .soc .btn svg{width:1.1em;height:1.1em}
 .soc .yt{background:#FF0000}
 .soc .cm{background:#fff;color:#0f0f0f}
-.soc .tt{background:#FE2C55}
+.soc .ig,.soc .pi.ig{background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF 80%,#515BD4)}
+.soc .fb,.soc .pi.fb{background:#1877F2}
+.soc .xx,.soc .pi.xx{background:#000}
+.soc .tg,.soc .pi.tg{background:#229ED9}
+.soc .pi.yt{background:#FF0000}.soc .pi.tt{background:#000}
+.soc .tt{background:#000;box-shadow:-3px 0 0 #25F4EE,3px 0 0 #FE2C55,0 8px 22px rgba(0,0,0,.3)}
+.soc .row{display:flex;gap:.4em}
+.soc .pi{width:2.3em;height:2.3em;border-radius:.6em;display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.soc .pi svg{width:1.35em;height:1.35em}
+.soc .hd{background:#fff;color:#000080;font-weight:800;padding:.3em .8em;border-radius:8px;border:2px solid #FF6F00;font-size:.85em}
+
 .soc .lk,.soc .sh{background:#fff;color:#0f0f0f}
 .soc .lk svg{fill:#FF0033;stroke:#FF0033}
 .soc small{background:#000080;color:#fff;font-weight:700;padding:.35em .8em;border-radius:8px;font-size:.78em}
@@ -368,12 +378,17 @@ ask:{n:'Q · Audience questions',d:'Orange bubble with a chat icon. The line at 
  {id:'Q10',en:'Rate today’s live from 1 to 10',am:'የዛሬውን LIVE ከ1 እስከ 10 ስጠው'}]},
 live:{n:'S · Live status',d:'Black chip. Changes with the show you picked; includes live session countdowns.',k:'6',sz:[1000,110],items:[]},
 soc:{n:'SB · Social buttons',d:'Each platform\u2019s own familiar button with a short reason. Shows for 15 seconds, every few minutes (you choose).',k:'9',sz:[1200,200],items:[
- {id:'SB1',pf:'yt',en:'Subscribe',s:'Don\u2019t miss the next live · @tradeinsightnlm',sam:'ቀጣዩ live እንዳያመልጥህ subscribe አድርግ'},
- {id:'SB2',pf:'tt',en:'Follow',s:'Get notified for the next live · @tradeinsightnlm',sam:'ቀጣዩ live ሲጀመር እንዲደርስህ follow አድርግ'},
- {id:'SB3',pf:'lk',en:'Double-tap',s:'Learning something? Double-tap the screen',sam:'የሆነ ነገር እየተማርክ ከሆነ screen-ኡን double tap አድርግ'},
- {id:'SB4',pf:'sh',en:'Share',s:'Know a trader who needs this? Share the live',sam:'ይሄ የሚያስፈልገው trader ጓደኛ አለህ? live-ኡን share አድርግለት'},
- {id:'SB5',pf:'sh',en:'Copy link',s:'Send this live to your trading group',sam:'የlive link-ኡን copy አድርገህ ለtrading group-ህ ላክ'},
- {id:'SB6',pf:'cm',en:'Comment',s:'Which pair are you watching today?',sam:'ዛሬ የትኛውን pair እየተከታተልክ ነው? comment አድርግ'}]},
+ {id:'SB1',pf:'yt',en:'Subscribe',h:1,s:'Subscribe to our YouTube channel',sam:'የYouTube channel-ችንን subscribe አድርግ'},
+ {id:'SB2',pf:'tt',en:'Follow',h:1,s:'Follow us on TikTok',sam:'TikTok ላይ follow አድርገን'},
+ {id:'SB3',pf:'ig',en:'Follow',h:1,s:'Follow us on Instagram',sam:'Instagram ላይ follow አድርገን'},
+ {id:'SB4',pf:'fb',en:'Follow',h:1,s:'Follow our Facebook page',sam:'የFacebook page-ችንን follow አድርግ'},
+ {id:'SB5',pf:'xx',en:'Follow',h:1,s:'Follow us on X',sam:'X ላይ follow አድርገን'},
+ {id:'SB6',pf:'tg',en:'Join',h:1,s:'Join our Telegram channel',sam:'የTelegram channel-ችንን join አድርግ'},
+ {id:'SB7',pf:'all',en:'@tradeinsightnlm',s:'Same name on every platform. Search it and follow',sam:'በሁሉም social media ይሄው ስማችን ነው። ፈልገህ follow አድርገን'},
+ {id:'SB8',pf:'lk',en:'Double-tap',s:'Learning something? Double-tap the screen',sam:'የሆነ ነገር እየተማርክ ከሆነ screen-ኡን double tap አድርግ'},
+ {id:'SB9',pf:'sh',en:'Share',s:'Know a trader who needs this? Share the live',sam:'ይሄ የሚያስፈልገው trader ጓደኛ አለህ? live-ኡን share አድርግለት'},
+ {id:'SB10',pf:'sh',en:'Copy link',s:'Send this live to your trading group',sam:'የlive link-ኡን copy አድርገህ ለtrading group-ህ ላክ'},
+ {id:'SB11',pf:'cm',en:'Comment',s:'Which pair are you watching today?',sam:'ዛሬ የትኛውን pair እየተከታተልክ ነው? comment አድርግ'}]},
 ses:{n:'SC · Sessions clock',d:'Live market sessions: which one is open, and the countdown to the next open or close.',k:'0',sz:[900,420],items:[
  {id:'SC1',en:'Sydney · Tokyo · London · New York, live',am:'Sydney · Tokyo · London · New York, live'}]},
 tick:{n:'T · Ticker strip',d:'Runs along the bottom without stopping. YouTube only.',k:'7',sz:[3840,140],items:[
@@ -441,10 +456,19 @@ const R={
    const upd=()=>{p.innerHTML=(st.lang==='am'?'አጭር እረፍት። እንመለሳለን በ ':'Short break. Back in ')+'<em class="cdn">'+String(left/60|0).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+'</em>'};upd();
    R.bi=setInterval(()=>{left--;if(left<=0){clearInterval(R.bi);R.bk=false;const e=$('#z-alert .al');if(e)e.classList.add('out');return}upd()},1000);return}
   R.at=setTimeout(()=>{const e=$('#z-alert .al');if(e)e.classList.add('out')},9000)},
- soc:()=>{const o=pick('soc'),ic={yt:'bell',tt:'user',lk:'heart',sh:'share',cm:'chat'};clearTimeout(R.st);R.st=setTimeout(()=>{$('#z-soc').innerHTML=''},15000);$('#z-soc').innerHTML='<div class="soc"><span class="btn '+o.pf+'">'+I(ic[o.pf])+esc(o.en)+'</span><small>'+esc(st.lang==='am'&&o.sam?o.sam:o.s)+'</small></div>'},
+ soc:()=>{const o=pick('soc'),ic={lk:'heart',sh:'share',cm:'chat'};clearTimeout(R.st);R.st=setTimeout(()=>{$('#z-soc').innerHTML=''},15000);
+  const txt=esc(st.lang==='am'&&o.sam?o.sam:o.s),hd='<b class="hd">@tradeinsightnlm</b>';
+  const btn=o.pf==='all'?'<span class="row">'+['yt','tt','ig','fb','xx','tg'].map(p=>'<span class="pi '+p+'">'+PF[p]+'</span>').join('')+'</span>'+hd:'<span class="btn '+o.pf+'">'+(PF[o.pf]||I(ic[o.pf]))+esc(o.en)+'</span>'+(o.h?hd:'');
+  $('#z-soc').innerHTML='<div class="soc">'+btn+'<small>'+txt+'</small></div>'},
  ses:()=>{if(!pool('ses').length)return;$('#z-ses').innerHTML=sesHTML()},
  tick:()=>$('#z-tick').innerHTML='<div class="tick"><b>Trade Insight</b><span>'+L.tick.items.map(o=>T(o).replace('<br>',' · ')).join('<i>•</i>')+'</span></div>'};
 const SS=[['Sydney','Australia/Sydney',7,16],['Tokyo','Asia/Tokyo',9,18],['London','Europe/London',8,16.5],['New York','America/New_York',8,17]];
+const PF={yt:'<svg viewBox="0 0 24 24"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="currentColor"/><path d="M10 9l5 3-5 3z" fill="#FF0000"/></svg>',
+ tt:'<svg viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 11-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M14 3c.5 2.5 2.5 4.5 5 4.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
+ ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg>',
+ fb:'<svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.8-4.5 4.5V11H7v4h2.5v6h4v-6h3l.5-4h-3.5V9c0-.6.4-1 1-1z" fill="currentColor"/></svg>',
+ xx:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg>',
+ tg:'<svg viewBox="0 0 24 24"><path d="M21 4L2.8 11.2c-.9.4-.9 1.6.1 1.9l4.6 1.4 1.7 5.3c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.6.1 1.8-.7L22.3 5.4C22.6 4.4 21.8 3.6 21 4z" fill="currentColor"/></svg>'};
 function sesHTML(){const now=new Date(),d=now.getUTCDay(),h=now.getUTCHours(),wk=d===6||(d===0&&h<21)||(d===5&&h>=21),am=st.lang==='am';
  const f=x=>{x=Math.max(0,Math.round(x));return String(x/3600|0).padStart(2,'0')+':'+String((x/60|0)%60).padStart(2,'0')+':'+String(x%60).padStart(2,'0')};let nx=null;
  const rows=SS.map(([n,z,o,c])=>{const s=tz(z),O=o*3600,C=c*3600,open=!wk&&s>=O&&s<C,t=open?C-s:((O-s)+86400)%86400;if(!wk&&(!nx||t<nx.t))nx={t,n,open};
