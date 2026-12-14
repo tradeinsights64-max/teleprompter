@@ -242,7 +242,10 @@ header p{margin:8px 0 0;max-width:74ch;opacity:.88}
 .soc{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.45em;font-size:max(12px,1.35cqw);animation:pop .55s cubic-bezier(.3,1.5,.5,1) both}
 .tall .soc{font-size:3.2cqw}
 .soc .btn{display:inline-flex;align-items:center;gap:.45em;border-radius:999px;padding:.55em 1.25em;font-weight:800;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.3);animation:tap 2.4s .6s infinite}
-.soc .btn svg{width:1.1em;height:1.1em}
+.soc .btn svg{width:1.45em;height:1.45em}
+.soc .btn.lk{font-size:1.25em}
+.soc .btn.lk svg{width:1.9em;height:1.9em;animation:beat 1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
 .soc .yt{background:#FF0000}
 .soc .cm{background:#fff;color:#0f0f0f}
 .soc .ig,.soc .pi.ig{background:linear-gradient(45deg,#F58529,#DD2A7B 50%,#8134AF 80%,#515BD4)}
