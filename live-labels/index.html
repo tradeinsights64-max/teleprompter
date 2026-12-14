@@ -166,6 +166,58 @@ header p{margin:8px 0 0;max-width:74ch;opacity:.88}
 @keyframes ring2{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
 </style>
 
+<style>
+/* Trade Insight brand pass: navy #000080 · orange #FF6F00 · #F5F5F5 */
+.shield{background:#000080;border:2px solid #FF6F00;box-shadow:0 8px 22px rgba(0,0,60,.35);font-weight:700}
+.shield .sb{background:#FF6F00;color:#fff}
+.shield .lg b{color:#FFB366}
+.shield s{background:#FF6F00}
+.card{background:#F5F5F5;border-top:0;border-left:6px solid #000080;box-shadow:0 12px 28px rgba(0,0,60,.28)}
+.card .ic{background:#000080}
+.card b{color:#000080;font-weight:800}
+.card p{color:#1f1f3a;font-weight:600}
+.card small{color:#FF6F00;font-weight:700}
+.ask{background:#FF6F00;border:2px solid #fff;box-shadow:0 12px 30px rgba(255,111,0,.4)}
+.ask .qi{background:#000080;color:#fff}
+.ask s{background:#000080}
+.live{background:#000080;border:2px solid #FF6F00}
+.live em{color:#FFB366}
+.al{background:#000080;box-shadow:0 14px 36px rgba(0,0,60,.45),0 0 0 2px var(--c)}
+.al .ai{color:#000080}
+.al .at p{color:#fff}
+.cdn{font-style:normal;color:#FFB020;font-weight:800;font-variant-numeric:tabular-nums}
+.side div{background:#000080}
+.side div small{color:#FFB366}
+.name div{background:#000080}
+.name p{background:#F5F5F5;color:#000080;font-weight:700}
+.tick{background:#000080}
+.z-soc{right:3%;top:64%}
+.z-ses{left:50%;top:19%;transform:translateX(-50%)}
+.tall .z-soc{right:auto;left:4%;top:auto;bottom:50%}
+.tall .z-ses{display:none}
+.soc{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.45em;font-size:max(12px,1.35cqw);animation:pop .55s cubic-bezier(.3,1.5,.5,1) both}
+.tall .soc{font-size:3.2cqw}
+.soc .btn{display:inline-flex;align-items:center;gap:.45em;border-radius:999px;padding:.55em 1.25em;font-weight:800;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.3);animation:tap 2.4s .6s infinite}
+.soc .btn svg{width:1.1em;height:1.1em}
+.soc .yt{background:#FF0000}
+.soc .tt{background:#FE2C55}
+.soc .lk,.soc .sh{background:#fff;color:#0f0f0f}
+.soc .lk svg{fill:#FF0033;stroke:#FF0033}
+.soc small{background:#000080;color:#fff;font-weight:700;padding:.35em .8em;border-radius:8px;font-size:.78em}
+@keyframes tap{0%,70%,100%{transform:scale(1)}78%{transform:scale(.9)}86%{transform:scale(1.05)}}
+.ses{background:#000080;color:#fff;border-radius:14px;padding:.55em .8em;font-size:max(10px,.85cqw);box-shadow:0 12px 30px rgba(0,0,60,.35);border-top:4px solid #FF6F00}
+.ses .sh{display:flex;justify-content:space-between;gap:1em;font-weight:800;margin-bottom:.4em}
+.ses .sh span{display:flex;gap:.45em;align-items:center}
+.ses .sh em{font-style:normal;color:#FFB366;font-weight:700}
+.ses ul{list-style:none;margin:0;padding:0;display:flex;gap:.4em}
+.ses li{display:grid;grid-template-columns:.7em auto;column-gap:.45em;align-items:center;white-space:nowrap;background:rgba(255,255,255,.07);border-radius:8px;padding:.35em .6em}
+.ses li i{width:.65em;height:.65em;border-radius:50%;background:#8a8fb8}
+.ses li.op{background:rgba(255,111,0,.2)}
+.ses li.op i{background:#FF6F00;animation:blink 1.4s infinite}
+.ses li span{grid-column:2;font-weight:600;color:#dfe3ff;font-size:.85em;font-variant-numeric:tabular-nums}
+.ses li.op span{color:#fff}
+.ses p{margin:.5em 0 0;font-size:.85em;color:#FFB366;font-weight:700}
+</style>
 <section class="main"><div class="wrap"><div class="grid">
   <div>
     <div class="stage" id="stage">
@@ -183,6 +235,8 @@ header p{margin:8px 0 0;max-width:74ch;opacity:.88}
         <div class="zone z-side" id="z-side"></div>
         <div class="zone z-alert" id="z-alert"></div>
         <div class="zone z-tick" id="z-tick"></div>
+        <div class="zone z-soc" id="z-soc"></div>
+        <div class="zone z-ses" id="z-ses"></div>
       </div>
     </div>
     <p class="note">This chart is a made-up sample. In TikTok mode the dashed boxes show where TikTok's buttons and comments sit.</p>
@@ -256,7 +310,7 @@ header p{margin:8px 0 0;max-width:74ch;opacity:.88}
 
 <script>
 {
-const P_={shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16h.01"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v4.5M12 17.5h.01"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',book:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21a2 2 0 012-2h13"/>',journal:'<path d="M5 3h12a2 2 0 012 2v14a2 2 0 01-2 2H5z"/><path d="M9 8h6M9 12h6M9 16h4"/>',replay:'<path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5"/><path d="M10 9l5 3-5 3z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',bell:'<path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 004 0"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',chat:'<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',coffee:'<path d="M4 8h13v5a6 6 0 01-6 6h-1a6 6 0 01-6-6z"/><path d="M17 10h2a2 2 0 010 4h-2M8 2v3M12 2v3"/>',megaphone:'<path d="M3 11v3l12 5V6z"/><path d="M15 8a4 4 0 010 8M6 14l1 6h3l-1-5"/>',chart:'<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>'};
+const P_={shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M12 8v5M12 16h.01"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v4.5M12 17.5h.01"/>',bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',book:'<path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 21a2 2 0 012-2h13"/>',journal:'<path d="M5 3h12a2 2 0 012 2v14a2 2 0 01-2 2H5z"/><path d="M9 8h6M9 12h6M9 16h4"/>',replay:'<path d="M3 12a9 9 0 109-9 9 9 0 00-6.4 2.6L3 8"/><path d="M3 3v5h5"/><path d="M10 9l5 3-5 3z"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',bell:'<path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 21a2 2 0 004 0"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0116 0"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',chat:'<path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',coffee:'<path d="M4 8h13v5a6 6 0 01-6 6h-1a6 6 0 01-6-6z"/><path d="M17 10h2a2 2 0 010 4h-2M8 2v3M12 2v3"/>',megaphone:'<path d="M3 11v3l12 5V6z"/><path d="M15 8a4 4 0 010 8M6 14l1 6h3l-1-5"/>',chart:'<path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/>',heart:'<path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0112 6a5.5 5.5 0 019.5 6c-2.5 4.5-9.5 9-9.5 9z"/>',share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>'};
 const I=n=>'<svg class="i" viewBox="0 0 24 24">'+(P_[n]||P_.info)+'</svg>';
 
 const L={
@@ -306,6 +360,13 @@ ask:{n:'Q · Audience questions',d:'Orange bubble with a chat icon. The line at 
  {id:'Q9',en:'Did you take a trade today? Comment the result',am:'ዛሬ trade ገብተሃል? ውጤቱን comment አድርግ'},
  {id:'Q10',en:'Rate today’s live from 1 to 10',am:'የዛሬውን LIVE ከ1 እስከ 10 ስጠው'}]},
 live:{n:'S · Live status',d:'Black chip. Changes with the show you picked; includes live session countdowns.',k:'6',sz:[1000,110],items:[]},
+soc:{n:'SB · Social buttons',d:'Each platform\u2019s own familiar button: YouTube Subscribe, TikTok Follow, Like, Share. Every 25 seconds.',k:'9',sz:[1200,200],items:[
+ {id:'SB1',pf:'yt',en:'Subscribe',am:'Subscribe',s:'@tradeinsightnlm'},
+ {id:'SB2',pf:'tt',en:'Follow',am:'Follow',s:'@tradeinsightnlm'},
+ {id:'SB3',pf:'lk',en:'Like',am:'Like',s:'Tap like if this helps you',sam:'ከጠቀመህ like አድርግ'},
+ {id:'SB4',pf:'sh',en:'Share',am:'Share',s:'Share with a trader friend',sam:'ለtrader ጓደኛህ share አድርግ'}]},
+ses:{n:'SC · Sessions clock',d:'Live market sessions: which one is open, and the countdown to the next open or close.',k:'0',sz:[900,420],items:[
+ {id:'SC1',en:'Sydney · Tokyo · London · New York, live',am:'Sydney · Tokyo · London · New York, live'}]},
 tick:{n:'T · Ticker strip',d:'Runs along the bottom without stopping. YouTube only.',k:'7',sz:[3840,140],items:[
  {id:'T1',en:'Trade Insight Academy · all courses free',am:'Trade Insight Academy · ሁሉም courses free'},
  {id:'T2',en:'Trade Insight app · Google Play',am:'Trade Insight app · Google Play'},
@@ -315,21 +376,21 @@ tick:{n:'T · Ticker strip',d:'Runs along the bottom without stopping. YouTube o
 name:{n:'N · Name bar',d:'Wipes in for 8 seconds every 2 minutes. YouTube only.',k:'8',sz:[1200,200],items:[
  {id:'N1',en:'Molla Adera|Founder, Trade Insight · @tradeinsightnlm',am:'Molla Adera|የTrade Insight መስራች · @tradeinsightnlm'}]}};
 
-const AT={risk:{c:'#FFB020',ic:'warn',en:'Risk warning',am:'የrisk ማስጠንቀቂያ'},news:{c:'#E5293B',ic:'megaphone',en:'News alert',am:'የnews ማስጠንቀቂያ'},session:{c:'#3B82F6',ic:'clock',en:'Session',am:'Session'},remind:{c:'#22C55E',ic:'check',en:'Reminder',am:'ማስታወሻ'},break:{c:'#A855F7',ic:'coffee',en:'Break',am:'እረፍት'}};
+const AT={risk:{c:'#FF6F00',ic:'warn',en:'Risk warning',am:'የrisk ማስጠንቀቂያ'},news:{c:'#FF3B3B',ic:'megaphone',en:'News alert',am:'የnews ማስጠንቀቂያ'},session:{c:'#8FB3FF',ic:'clock',en:'Session',am:'Session'},remind:{c:'#3DDC84',ic:'check',en:'Reminder',am:'ማስታወሻ'},break:{c:'#FFB020',ic:'coffee',en:'Break',am:'እረፍት'}};
 
 const P={
- ny:{n:'New York live',d:'Tuesday and Friday. Gold Analysis with the New York countdown.',on:'disc promo alert side ask live tick name',live:[
+ ny:{n:'New York live',d:'Tuesday and Friday. Gold Analysis with the New York countdown.',on:'disc promo alert side ask live tick name soc ses',live:[
   {id:'S1',en:'LIVE · Gold Analysis',am:'LIVE · Gold Analysis'},{id:'S2',cd:'ny'},
   {id:'S3',en:'Learned something? Tap like',am:'አንድ ነገር ከተማርክ like አድርግ'},{id:'S4',en:'Share this live with a trader friend',am:'ይሄን LIVE ለtrader ጓደኛህ share አድርግ'}]},
- bt:{n:'Backtest live',d:'Wednesday night. Practice on past charts; Backtesting Lab leads the promos.',on:'disc promo alert side ask live tick name',first:['P4','X3','K5'],live:[
+ bt:{n:'Backtest live',d:'Wednesday night. Practice on past charts; Backtesting Lab leads the promos.',on:'disc promo alert side ask live tick name soc ses',first:['P4','X3','K5'],live:[
   {id:'S5',en:'LIVE · Backtesting session',am:'LIVE · Backtesting session'},{id:'S6',en:'Tonight we practise on past charts',am:'ዛሬ ማታ ባለፉ charts ላይ እንለማመዳለን'},
   {id:'S3',en:'Learned something? Tap like',am:'አንድ ነገር ከተማርክ like አድርግ'}]},
- qa:{n:'Bootcamp Q&A',d:'Saturday night. More questions, fewer promos.',on:'disc alert ask live side name',first:['X7'],live:[
+ qa:{n:'Bootcamp Q&A',d:'Saturday night. More questions, fewer promos.',on:'disc alert ask live side name soc ses',first:['X7'],live:[
   {id:'S7',en:'LIVE · Bootcamp Q&A',am:'LIVE · Bootcamp Q&A'},{id:'S8',en:'Ask your question in the comments',am:'ጥያቄህን comment ላይ ጻፍ'}]},
- out:{n:'Sunday outlook',d:'Sunday. The week ahead for Gold; Trading Plan leads the promos.',on:'disc promo alert side ask live tick name',first:['P5','X4','K3'],live:[
+ out:{n:'Sunday outlook',d:'Sunday. The week ahead for Gold; Trading Plan leads the promos.',on:'disc promo alert side ask live tick name soc ses',first:['P5','X4','K3'],live:[
   {id:'S9',en:'LIVE · Weekly Gold outlook',am:'LIVE · Weekly Gold outlook'},{id:'S10',en:'The week ahead: key levels and news',am:'የሚመጣው ሳምንት፦ key levels እና news'},
   {id:'S4',en:'Share this live with a trader friend',am:'ይሄን LIVE ለtrader ጓደኛህ share አድርግ'}]},
- zoom:{n:'Academy Zoom class',d:'For students. Risk shield, alerts and name bar only, no promos.',on:'disc alert name live',live:[
+ zoom:{n:'Academy Zoom class',d:'For students. Risk shield, alerts and name bar only, no promos.',on:'disc alert name live ses',live:[
   {id:'S11',en:'Academy class · Trade Insight',am:'Academy class · Trade Insight'}]}};
 
 const $=s=>document.querySelector(s);
@@ -347,7 +408,7 @@ const T=o=>st.lang==='en'?esc(o.en):st.lang==='am'?esc(o.am):esc(o.en)+'<br>'+es
 const tallSkip={tick:1,name:1};
 let DENY=new Set();
 function pool(k){let a=L[k].items.filter(o=>!(st.mode==='tall'&&o.web)&&!o.auto&&!o.manual&&!DENY.has(o.id));const f=P[st.preset].first||[];return a.slice().sort((x,y)=>(f.includes(y.id))-(f.includes(x.id)))}
-const idx={disc:0,promo:0,side:0,ask:0,live:0,name:0,alert:0};
+const idx={disc:0,promo:0,side:0,ask:0,live:0,name:0,alert:0,soc:0,ses:0};
 const on=k=>st.groups.includes(k)&&!(st.mode==='tall'&&tallSkip[k]&&!ONE);
 const pick=k=>{const p=pool(k);return p[idx[k]%p.length]};
 
@@ -366,8 +427,21 @@ const R={
  promo:()=>pushCard($('#pstack'),pick('promo')),
  side:()=>{const o=pick('side'),z=$('#z-side');z.innerHTML='<div class="side"><u></u><div>'+T(o)+'<small>'+esc(o.s)+'</small></div></div>';const e=z.firstChild;requestAnimationFrame(()=>requestAnimationFrame(()=>e.classList.add('in')));setTimeout(()=>e.classList.remove('in'),6500)},
  name:()=>{const o=L.name.items[0],[a,b]=(st.lang==='am'?o.am:o.en).split('|');$('#z-name').innerHTML='<div class="name"><div>'+esc(a)+'</div><p>'+esc(b)+'</p></div>';setTimeout(()=>{$('#z-name').innerHTML=''},8500)},
- alert:o=>{o=o||pick('alert');$('#z-alert').innerHTML=alertHTML(o);clearTimeout(R.at);R.at=setTimeout(()=>{const e=$('#z-alert .al');if(e)e.classList.add('out')},9000)},
+ alert:o=>{o=o||pick('alert');clearInterval(R.bi);R.bk=false;$('#z-alert').innerHTML=alertHTML(o);clearTimeout(R.at);
+  if(o.ty==='break'){let left=300;R.bk=true;const p=$('#z-alert .al p'),bar=$('#z-alert .al s');if(bar)bar.style.animationDuration='300s';
+   const upd=()=>{p.innerHTML=(st.lang==='am'?'አጭር እረፍት። እንመለሳለን በ ':'Short break. Back in ')+'<em class="cdn">'+String(left/60|0).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+'</em>'};upd();
+   R.bi=setInterval(()=>{left--;if(left<=0){clearInterval(R.bi);R.bk=false;const e=$('#z-alert .al');if(e)e.classList.add('out');return}upd()},1000);return}
+  R.at=setTimeout(()=>{const e=$('#z-alert .al');if(e)e.classList.add('out')},9000)},
+ soc:()=>{const o=pick('soc'),ic={yt:'bell',tt:'user',lk:'heart',sh:'share'};$('#z-soc').innerHTML='<div class="soc"><span class="btn '+o.pf+'">'+I(ic[o.pf])+esc(o.en)+'</span><small>'+esc(st.lang==='am'&&o.sam?o.sam:o.s)+'</small></div>'},
+ ses:()=>{if(!pool('ses').length)return;$('#z-ses').innerHTML=sesHTML()},
  tick:()=>$('#z-tick').innerHTML='<div class="tick"><b>Trade Insight</b><span>'+L.tick.items.map(o=>T(o).replace('<br>',' · ')).join('<i>•</i>')+'</span></div>'};
+const SS=[['Sydney','Australia/Sydney',7,16],['Tokyo','Asia/Tokyo',9,18],['London','Europe/London',8,16.5],['New York','America/New_York',8,17]];
+function sesHTML(){const now=new Date(),d=now.getUTCDay(),h=now.getUTCHours(),wk=d===6||(d===0&&h<21)||(d===5&&h>=21),am=st.lang==='am';
+ const f=x=>{x=Math.max(0,Math.round(x/60));return (x/60|0)+'h '+String(x%60).padStart(2,'0')+'m'};
+ const rows=SS.map(([n,z,o,c])=>{const s=tz(z),O=o*3600,C=c*3600,open=!wk&&s>=O&&s<C,t=open?C-s:((O-s)+86400)%86400;
+  return '<li class="'+(open?'op':'')+'"><i></i><b>'+n+'</b><span>'+(wk?(am?'ዝግ':'Closed'):open?(am?'ክፍት · ይዘጋል በ ':'Open · closes in ')+f(t):(am?'ይከፈታል በ ':'Opens in ')+f(t))+'</span></li>'}).join('');
+ const addis=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Addis_Ababa',hour:'2-digit',minute:'2-digit'}).format(now);
+ return '<div class="ses"><div class="sh"><span>'+I('globe')+'Market sessions</span><em>Addis '+addis+'</em></div><ul>'+rows+'</ul>'+(wk?'<p>'+(am?'ማርኬቱ ቅዳሜና እሁድ ዝግ ነው':'Forex market is closed for the weekend')+'</p>':'')+'</div>'}
 function alertHTML(o){const a=AT[o.ty];return '<div class="al" style="--c:'+a.c+'"><span class="ai">'+I(a.ic)+'</span><span class="at"><b>'+(st.lang==='am'?a.am:a.en)+'</b><p>'+T(o)+'</p></span><s></s></div>'}
 function cardHTML(o){return '<span class="ic">'+I(o.ic)+'</span><span><span class="tag">'+esc(o.tag)+'</span><b>'+esc(o.t)+'</b></span><p>'+T(o)+'</p><small>'+esc(o.f)+'</small>'}
 function pushCard(box,o){const c=document.createElement('div');c.className='card enter';c.innerHTML=cardHTML(o);box.prepend(c);[...box.children].forEach((n,i)=>{if(i>2)n.remove();else if(i)n.dataset.i=i});requestAnimationFrame(()=>requestAnimationFrame(()=>{c.classList.remove('enter');c.dataset.i=0}))}
@@ -384,7 +458,7 @@ function apply(){
   $('#hideAll').textContent=st.shown?'Hide all · H':'Show all · H';$('#hideAll').classList.toggle('off',!st.shown);
   links();draw();save();
 }
-function all(){$('#pstack').innerHTML='';$('#z-side').innerHTML='';$('#z-disc').innerHTML='';for(const k of ['promo','ask','live','tick'])R[k]();setTimeout(R.disc,1500);setTimeout(R.side,2500);setTimeout(()=>R.alert(),3500);setTimeout(R.name,4500);pipShow()}
+function all(){$('#pstack').innerHTML='';$('#z-side').innerHTML='';$('#z-disc').innerHTML='';for(const k of ['promo','ask','live','tick','soc','ses'])R[k]();setTimeout(R.disc,1500);setTimeout(R.side,2500);setTimeout(()=>R.alert(),3500);setTimeout(R.name,4500);pipShow()}
 function next(){for(const k of ['disc','promo','ask','live','side','alert']){idx[k]++;R[k]()}pipStep()}
 
 let t=0,fired={};
@@ -396,8 +470,10 @@ setInterval(()=>{
   if(t%9===0){idx.live++;R.live()}else if(pick('live').cd)R.live();
   if(t%18===0){idx.side++;R.side()}
   if(t%120===0)R.name();
+  if(t%25===0){idx.soc++;R.soc()}
+  if(on('ses'))R.ses();
   for(const k of ['london','ny']){const m=minsTo(k),key=k+new Date().toDateString();if(m===10&&!fired[key]&&on('alert')){fired[key]=1;R.alert(L.alert.items.find(o=>o.auto===k))}}
-  if(t%30===0){idx.alert++;R.alert()}
+  if(t%30===0&&!R.bk){idx.alert++;R.alert()}
   if(t%6===0)pipStep();
   if(!OV){if(t%5===0){demoI++;pushCard($('#demoStack'),L.promo.items[demoI%4+1])}if(t%8===0)$('#demoSide').classList.toggle('in');if(t%6===0)$('#demoShield').classList.toggle('open')}
 },1000);
@@ -433,7 +509,7 @@ for(const k of Object.keys(R)){const f=R[k];R[k]=(...a)=>{if(k!=='tick'&&k!=='na
 const ALERT0=L.alert.items.slice();
 /* hook for the desktop app */
 if(OV)window.TI={st,R,L,apply,toggleGroup,toggleAll,next,brk:()=>R.alert(L.alert.items.find(o=>o.manual)),setGroups:g=>{st.groups=g;apply()},setShown:v=>{st.shown=v;apply()},
- setDeny:a=>{DENY=new Set(a||[]);for(const k of Object.keys(L))idx[k]=0;$('#pstack').innerHTML='';for(const k of ['disc','promo','ask','live','tick'])R[k]()},
+ setDeny:a=>{DENY=new Set(a||[]);for(const k of Object.keys(L))idx[k]=0;$('#pstack').innerHTML='';for(const k of ['disc','promo','ask','live','tick','soc','ses'])R[k]()},
  setCustom:a=>{L.alert.items=ALERT0.concat((a||[]).map((o,i)=>({id:'C'+(i+1),ty:o.ty||'news',en:o.text,am:o.am||o.text})))},
  catalog:()=>Object.fromEntries(Object.entries(L).map(([k,g])=>[k,{n:g.n,items:g.items.filter(o=>!o.auto).map(o=>({id:o.id,t:o.t||'',en:o.cd?(o.cd==='ny'?'New York':'London')+' countdown':(o.en||'').replace('|',' · '),ty:o.ty||''}))}])),
  showNow:id=>{for(const [k,g] of Object.entries(L)){const o=g.items.find(x=>x.id===id);if(!o)continue;if(k==='alert'){R.alert(o);return}if(k==='name'){R.name();return}const p=pool(k),i=p.indexOf(o);if(i>=0){idx[k]=i;R[k]()}return}}};
