@@ -192,7 +192,7 @@ header p{margin:8px 0 0;max-width:74ch;opacity:.88}
 .name p{background:#F5F5F5;color:#000080;font-weight:700}
 .tick{background:#000080}
 .z-soc{right:3%;top:62%}
-.z-ses{left:50%;bottom:17%;transform:translateX(-50%)}
+.z-ses{left:50%;top:22%;transform:translateX(-50%)}
 .tall .z-soc{right:auto;left:4%;top:64%;bottom:auto}
 .tall .z-ses{display:none}
 .soc{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.45em;font-size:max(12px,1.35cqw);animation:pop .55s cubic-bezier(.3,1.5,.5,1) both}
@@ -208,6 +208,8 @@ header p{margin:8px 0 0;max-width:74ch;opacity:.88}
 .soc .pi.yt{background:#FF0000}.soc .pi.tt{background:#000}
 .soc .tt{background:#000;box-shadow:-3px 0 0 #25F4EE,3px 0 0 #FE2C55,0 8px 22px rgba(0,0,0,.3)}
 .soc .row{display:flex;gap:.4em}
+.soc .top{display:flex;gap:.5em;align-items:center}
+.stage:not(.tall) .soc{align-items:flex-end}
 .soc .pi{width:2.3em;height:2.3em;border-radius:.6em;display:grid;place-items:center;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .soc .pi svg{width:1.35em;height:1.35em}
 .soc .hd{background:#fff;color:#000080;font-weight:800;padding:.3em .8em;border-radius:8px;border:2px solid #FF6F00;font-size:.85em}
@@ -216,7 +218,7 @@ header p{margin:8px 0 0;max-width:74ch;opacity:.88}
 .soc .lk svg{fill:#FF0033;stroke:#FF0033}
 .soc small{background:#000080;color:#fff;font-weight:700;padding:.35em .8em;border-radius:8px;font-size:.78em}
 @keyframes tap{0%,70%,100%{transform:scale(1)}78%{transform:scale(.9)}86%{transform:scale(1.05)}}
-.ses{background:#000080;color:#fff;border-radius:14px;padding:.55em .8em;font-size:max(10px,.85cqw);box-shadow:0 12px 30px rgba(0,0,60,.35);border-top:4px solid #FF6F00}
+.ses{background:#000080;color:#fff;border-radius:14px;padding:.55em .8em;font-size:max(10px,.78cqw);box-shadow:0 12px 30px rgba(0,0,60,.35);border-top:4px solid #FF6F00}
 .ses .sh{display:flex;justify-content:space-between;gap:1em;font-weight:800;margin-bottom:.4em}
 .ses .sh span{display:flex;gap:.45em;align-items:center}
 .ses .sh em{font-style:normal;color:#FFB366;font-weight:700}
@@ -459,7 +461,7 @@ const R={
  soc:()=>{const o=pick('soc'),ic={lk:'heart',sh:'share',cm:'chat'};clearTimeout(R.st);R.st=setTimeout(()=>{$('#z-soc').innerHTML=''},15000);
   const txt=esc(st.lang==='am'&&o.sam?o.sam:o.s),hd='<b class="hd">@tradeinsightnlm</b>';
   const btn=o.pf==='all'?'<span class="row">'+['yt','tt','ig','fb','xx','tg'].map(p=>'<span class="pi '+p+'">'+PF[p]+'</span>').join('')+'</span>'+hd:'<span class="btn '+o.pf+'">'+(PF[o.pf]||I(ic[o.pf]))+esc(o.en)+'</span>'+(o.h?hd:'');
-  $('#z-soc').innerHTML='<div class="soc">'+btn+'<small>'+txt+'</small></div>'},
+  $('#z-soc').innerHTML='<div class="soc"><span class="top">'+btn+'</span><small>'+txt+'</small></div>'},
  ses:()=>{if(!pool('ses').length)return;$('#z-ses').innerHTML=sesHTML()},
  tick:()=>$('#z-tick').innerHTML='<div class="tick"><b>Trade Insight</b><span>'+L.tick.items.map(o=>T(o).replace('<br>',' · ')).join('<i>•</i>')+'</span></div>'};
 const SS=[['Sydney','Australia/Sydney',7,16],['Tokyo','Asia/Tokyo',9,18],['London','Europe/London',8,16.5],['New York','America/New_York',8,17]];
