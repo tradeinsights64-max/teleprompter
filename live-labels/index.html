@@ -242,9 +242,9 @@ header p{margin:8px 0 0;max-width:74ch;opacity:.88}
 .soc{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.45em;font-size:max(12px,1.35cqw);animation:pop .55s cubic-bezier(.3,1.5,.5,1) both}
 .tall .soc{font-size:3.2cqw}
 .soc .btn{display:inline-flex;align-items:center;gap:.45em;border-radius:999px;padding:.55em 1.25em;font-weight:800;color:#fff;box-shadow:0 8px 22px rgba(0,0,0,.3);animation:tap 2.4s .6s infinite}
-.soc .btn svg{width:1.45em;height:1.45em}
+.soc .btn svg{width:calc(1.45em*var(--socic,1));height:calc(1.45em*var(--socic,1))}
 .soc .btn.lk{font-size:1.25em}
-.soc .btn.lk svg{width:1.9em;height:1.9em;animation:beat 1s ease-in-out infinite}
+.soc .btn.lk svg{width:calc(1.9em*var(--socic,1));height:calc(1.9em*var(--socic,1));animation:beat 1s ease-in-out infinite}
 @keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.25)}30%{transform:scale(1)}45%{transform:scale(1.18)}}
 .soc .yt{background:#FF0000}
 .soc .cm{background:#fff;color:#0f0f0f}
@@ -623,6 +623,7 @@ for(const k of Object.keys(R)){const f=R[k];R[k]=(...a)=>{if(k!=='tick'&&k!=='na
 const ALERT0=L.alert.items.slice();
 /* hook for the desktop app */
 if(OV)window.TI={st,R,L,apply,toggleGroup,toggleAll,next,brk:()=>R.alert(L.alert.items.find(o=>o.manual)),setGroups:g=>{st.groups=g;apply()},setShown:v=>{st.shown=v;apply()},
+ setIconScale:v=>{document.documentElement.style.setProperty('--socic',(+v||1))},
  setSocEvery:m=>{SOC.ev=+m||0;SOC.next=t+Math.min(120,SOC.ev*60)},
  setDeny:a=>{DENY=new Set(a||[]);for(const k of Object.keys(L))idx[k]=0;$('#pstack').innerHTML='';for(const k of ['disc','promo','ask','live','tick','soc','ses'])R[k]()},
  setCustom:a=>{L.alert.items=ALERT0.concat((a||[]).map((o,i)=>({id:'C'+(i+1),ty:o.ty||'news',en:o.text,am:o.am||o.text})))},
