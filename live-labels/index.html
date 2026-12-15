@@ -236,6 +236,24 @@ header p{margin:8px 0 0;max-width:74ch;opacity:.88}
 .join .tap.dn{animation-name:tapdn}
 @keyframes tapup{0%,100%{transform:translateY(0)}50%{transform:translateY(-.25em)}}
 @keyframes tapdn{0%,100%{transform:translateY(0)}50%{transform:translateY(.25em)}}
+.nw{display:flex;align-items:center;gap:.8em;background:#000080;color:#fff;border-radius:16px;padding:.6em 1em .6em .6em;font-size:max(12px,1.15cqw);border:3px solid #FF3B3B;box-shadow:0 14px 36px rgba(0,0,60,.45);animation:pop .5s cubic-bezier(.3,1.5,.5,1) both}
+.tall .nw{font-size:3cqw}
+.nw .ring{position:relative;width:3.4em;height:3.4em;flex:none}
+.nw .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.nw .ring .bg{fill:none;stroke:rgba(255,255,255,.18);stroke-width:5}
+.nw .ring .fg{fill:none;stroke:#FF3B3B;stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.nw .ring i{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:1.2em}
+.nw .nt{display:flex;flex-direction:column;min-width:0}
+.nw .nt small{color:#FFB366;font-weight:800;font-size:.7em;letter-spacing:.03em}
+.nw .nt b{font-size:1.15em;font-weight:800;line-height:1.15}
+.nw .nt em{font-style:normal;font-size:.72em;color:#dfe3ff;font-weight:600}
+.nw .cd{margin-left:.4em;background:#FF3B3B;border-radius:.5em;padding:.25em .55em;font-size:1.55em;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nw.hot{animation:nwpulse 1s infinite!important}
+.nw.now .cd{animation:blink .8s infinite}
+.nw.post{border-color:#FFB020}.nw.post .fg{stroke:#FFB020}.nw.post .cd{background:#FFB020;color:#000080;font-size:1.1em}
+@keyframes nwpulse{50%{box-shadow:0 0 0 .35em rgba(255,59,59,.35),0 14px 36px rgba(0,0,60,.45)}}
+.ses .snw{display:flex;justify-content:space-between;gap:1em;margin-top:.45em;padding:.3em .6em;border-radius:8px;background:rgba(255,59,59,.22);font-weight:700}
+.ses .snw b{font-variant-numeric:tabular-nums}
 .z-ses{left:50%;top:22%;transform:translateX(-50%)}
 .tall .z-soc{right:auto;left:4%;top:66%;bottom:auto}
 .tall .z-ses{display:none}
@@ -398,7 +416,7 @@ promo:{n:'P · Product cards',d:'Top left, with icons. A new card every 7 second
  {id:'P8',ic:'user',tag:'ACADEMY',t:'Trading DNA & Mind',en:'Know your trading personality and your daily state.',am:'የtrading ማንነትህን እና የዕለት ሁኔታህን እወቅ።',f:'For Academy members'},
  {id:'P9',ic:'chat',tag:'WEEKLY',t:'Bootcamp Q&A',en:'Bring your questions every Saturday night.',am:'ዘወትር ቅዳሜ ማታ ጥያቄህን ይዘህ ና።',f:'Every Saturday'},
  {id:'P10',ic:'calendar',tag:'WEEKLY',t:'Sunday outlook',en:'The week ahead for Gold, every Sunday.',am:'የሚመጣው ሳምንት Gold፣ ዘወትር እሁድ።',f:'Every Sunday'}]},
-alert:{n:'K · Alerts',d:'Drops in from the top, colour-coded by type: amber risk, red news, blue session, green reminder, purple break. 9 seconds each, every 30 seconds. Session alerts fire on their own 10 minutes before London and New York open.',k:'3',sz:[1800,300],items:[
+alert:{n:'K · Alerts',d:'Banner at the top. High-impact USD news (CPI, NFP, PPI, FOMC…) counts down by itself from 30 min before to 15 min after. Other alerts rotate.',k:'3',sz:[1800,300],items:[
  {id:'K1',ty:'risk',en:'Leverage magnifies losses as well as gains. Protect your capital.',am:'Leverage ትርፍንም ኪሳራንም ያሳድጋል። ያለህን capital ጠብቅ።'},
  {id:'K2',ty:'risk',en:'Never trade money you need for rent, school fees or food.',am:'ለቤት ኪራይ፣ ለትምህርት ቤት ወይም ለምግብ የሚያስፈልግህን ገንዘብ trade አታድርግ።'},
  {id:'K3',ty:'news',en:'High-impact news soon. Spreads can widen; be careful with entries.',am:'ትልቅ news እየመጣ ነው። spread ሊሰፋ ይችላል፤ entry ስትገባ ተጠንቀቅ።'},
@@ -552,7 +570,22 @@ function sesHTML(){const now=new Date(),d=now.getUTCDay(),h=now.getUTCHours(),wk
   return '<li class="'+(open?'op':'')+'"><i></i><b>'+n+'</b><span>'+(wk?(am?'ዝግ':'Closed'):open?(am?'ክፍት · ይዘጋል ':'Open · closes ')+'<em>'+f(t)+'</em>':(am?'ይከፈታል ':'Opens ')+'<em>'+f(t)+'</em>')+'</span></li>'}).join('');
  const addis=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Addis_Ababa',hour:'2-digit',minute:'2-digit'}).format(now);
  const big=nx?'<div class="sn'+(nx.t<=300?' hot':'')+'"><span>'+(am?(nx.open?nx.n+' ሊዘጋ':nx.n+' ሊከፈት'):(nx.open?nx.n+' closes in':nx.n+' opens in'))+'</span><b>'+f(nx.t)+'</b></div>':'';
- return '<div class="ses">'+big+'<div class="sh"><span>'+I('globe')+'Market sessions</span><em>Addis '+addis+'</em></div><ul>'+rows+'</ul>'+(wk?'<p>'+(am?'ማርኬቱ ቅዳሜና እሁድ ዝግ ነው':'Forex market is closed for the weekend')+'</p>':'')+'</div>'}
+ return '<div class="ses">'+big+'<div class="sh"><span>'+I('globe')+'Market sessions</span><em>Addis '+addis+'</em></div><ul>'+rows+'</ul>'+(()=>{const n0=Date.now()/1000,n=NEWS.filter(e=>e.t>n0-60).sort((a,b)=>a.t-b.t)[0];return n&&n.t-n0<86400?'<div class="snw"><span>🔴 '+esc(n.n)+' · '+addisHM(n.t)+'</span><b>'+(n.t>n0?hms(n.t-n0):(am?'አሁን':'NOW'))+'</b></div>':''})()+(wk?'<p>'+(am?'ማርኬቱ ቅዳሜና እሁድ ዝግ ነው':'Forex market is closed for the weekend')+'</p>':'')+'</div>'}
+let NEWS=[];const NW={pre:30*60,post:15*60};
+function addisHM(ts){return new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Addis_Ababa',hour:'2-digit',minute:'2-digit'}).format(new Date(ts*1000))}
+function hms(x){x=Math.max(0,Math.round(x));const h=x/3600|0,m=(x/60|0)%60,s=x%60;return (h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s).padStart(2,'0')}
+function newsNow(){const now=Date.now()/1000;let best=null;for(const e of NEWS){const d=e.t-now;if(d<=NW.pre&&d>-NW.post){if(!best||Math.abs(d)<Math.abs(best.t-now))best=e}}return best}
+function newsHTML(e){const am=st.lang==='am',now=Date.now()/1000,d=e.t-now,names=[...new Set(NEWS.filter(x=>x.t===e.t).map(x=>x.n))],title=names.slice(0,2).join(' · ')+(names.length>2?' +'+(names.length-2):'');
+ const pre=d>0,frac=pre?Math.min(1,d/NW.pre):Math.min(1,-d/NW.post),C=2*Math.PI*20,hot=pre&&d<=300,now2=d<=0&&d>-120;
+ const head=now2?(am?'News አሁን ወጣ':'News out now'):pre?'High-impact USD news':(am?'News ወጥቷል · ገና አትግባ':'News released · wait');
+ const big=pre?hms(d):(am?'ከ'+hms(-d)+' በፊት':hms(-d)+' ago');
+ const tip=pre?(am?'ከnews በፊት 15 ደቂቃ እና በኋላ 15 ደቂቃ አትግባ':'Stay out 15 min before and 15 min after'):(am?'ማርኬቱ እስኪረጋጋ ጠብቅ · ፈጣን spike ይኖራል':'Let the market settle · fast spikes and wide spreads');
+ return '<div class="nw'+(hot?' hot':'')+(now2?' now':'')+(pre?'':' post')+'"><span class="ring"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="20" class="bg"/><circle cx="24" cy="24" r="20" class="fg" style="stroke-dasharray:'+C.toFixed(1)+';stroke-dashoffset:'+(C*(1-frac)).toFixed(1)+'"/></svg><i>🔴</i></span><span class="nt"><small>'+head+' · '+addisHM(e.t)+' Addis</small><b>'+esc(title)+'</b><em>'+tip+'</em></span><span class="cd">'+big+'</span></div>'}
+function newsTick(){if(!NEWS.length)return;const e=newsNow(),z=$('#z-alert');if(!z)return;
+ if(e&&on('alert')){R.nw=true;clearTimeout(R.at);clearInterval(R.bi);R.bk=false;const tmp=document.createElement('div');tmp.innerHTML=newsHTML(e);const nn=tmp.firstElementChild,old=z.firstElementChild;
+  if(old&&old.classList.contains('nw')&&old.className===nn.className&&old.dataset.k==String(e.t)){old.querySelector('.cd').textContent=nn.querySelector('.cd').textContent;old.querySelector('.fg').style.strokeDashoffset=nn.querySelector('.fg').style.strokeDashoffset;old.querySelector('small').textContent=nn.querySelector('small').textContent}
+  else{nn.dataset.k=String(e.t);if(old&&old.classList.contains('nw'))nn.style.animation='none';z.replaceChildren(nn)}}
+ else if(R.nw){R.nw=false;z.innerHTML=''}}
 function alertHTML(o){const a=AT[o.ty];return '<div class="al" style="--c:'+a.c+'"><span class="ai">'+I(a.ic)+'</span><span class="at"><b>'+(st.lang==='am'?a.am:a.en)+'</b><p>'+T(o)+'</p></span><s></s></div>'}
 const N='#000080',O='#FF6F00',G='#E9EAF5';
 const cdl=(x,o,c,h,l,w)=>{const up=c<o,col=up?N:O;return '<line x1="'+(x+w/2)+'" y1="'+h+'" x2="'+(x+w/2)+'" y2="'+l+'" stroke="'+col+'" stroke-width="1.6"/><rect x="'+x+'" y="'+Math.min(o,c)+'" width="'+w+'" height="'+Math.max(2,Math.abs(o-c))+'" rx="1" fill="'+col+'"/>'};
@@ -596,7 +629,8 @@ setInterval(()=>{
   if(SOC.ev&&SOC.jn&&t>=SOC.jn){SOC.jn=0;idx.join++;R.join()}
   if(on('ses'))R.ses();
   for(const k of ['london','ny']){const m=minsTo(k),key=k+new Date().toDateString();if(m===10&&!fired[key]&&on('alert')){fired[key]=1;R.alert(L.alert.items.find(o=>o.auto===k))}}
-  if(t%30===0&&!R.bk){idx.alert++;R.alert()}
+  newsTick();
+  if(t%30===0&&!R.bk&&!R.nw){idx.alert++;R.alert()}
   if(t%6===0)pipStep();
   if(!OV){if(t%5===0){demoI++;pushCard($('#demoStack'),L.promo.items[demoI%4+1])}if(t%8===0)$('#demoSide').classList.toggle('in');if(t%6===0)$('#demoShield').classList.toggle('open')}
 },1000);
@@ -632,6 +666,7 @@ for(const k of Object.keys(R)){const f=R[k];R[k]=(...a)=>{if(k!=='tick'&&k!=='na
 const ALERT0=L.alert.items.slice();
 /* hook for the desktop app */
 if(OV)window.TI={st,R,L,apply,toggleGroup,toggleAll,next,brk:()=>R.alert(L.alert.items.find(o=>o.manual)),setGroups:g=>{st.groups=g;apply()},setShown:v=>{st.shown=v;apply()},
+ setNews:a=>{try{NEWS=(a||[]).filter(e=>e&&e.t&&e.n).map(e=>({t:+e.t,n:String(e.n)}));newsTick()}catch(x){}},
  setIconScale:v=>{document.documentElement.style.setProperty('--socic',(+v||1))},
  setSocEvery:m=>{SOC.ev=+m||0;SOC.next=t+Math.min(120,SOC.ev*60)},
  setDeny:a=>{DENY=new Set(a||[]);for(const k of Object.keys(L))idx[k]=0;$('#pstack').innerHTML='';for(const k of ['disc','promo','ask','live','tick','soc','ses'])R[k]()},
