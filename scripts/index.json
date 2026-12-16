@@ -1,6 +1,6 @@
 {
   "note": "Only THIS week's scripts are listed (Molla). Every Friday ... The teleprompter deletes scripts that leave this list. EXCEPTION: entries with \"folder\" (e.g. Ephrem) are a guest's own scripts in scripts/<folder>/ — NOT part of the Friday cleanup and NOT fed from Trello; never remove or rewrite them unless Molla asks. \"purge\": title words — any local (device-saved) non-folder script whose title contains one is deleted on the device; keep only old-script words here. When a script's text changes, change its \"v\" too or devices keep the old copy.",
-  "open": "ep07-trading-routine",
+  "open": "free-academy-ads",
   "purge": [
     "episode 5",
     "episode 4",
@@ -14,6 +14,12 @@
     "fomo"
   ],
   "scripts": [
+    {
+      "id": "free-academy-ads",
+      "title": "📱 Free Academy — 3 short ads (A, B, C)",
+      "file": "free-academy-ads.txt",
+      "v": "aa0a43cf0d"
+    },
     {
       "id": "gold-weekly-outlook",
       "title": "📱 Gold Weekly Outlook — week of Dec 14 (1 min)",
@@ -73,5 +79,5 @@
       "v": "1892577ddf"
     }
   ],
-  "updated": "2026-12-16T04:48:55Z"
+  "updated": "2026-12-16T20:09:00Z"
 }
