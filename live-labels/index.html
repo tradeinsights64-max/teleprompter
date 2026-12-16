@@ -677,6 +677,7 @@ if(OV)window.TI={st,R,L,apply,toggleGroup,toggleAll,next,brk:()=>R.alert(L.alert
  setSocEvery:m=>{SOC.ev=+m||0;SOC.next=t+Math.min(120,SOC.ev*60)},
  setDeny:a=>{DENY=new Set(a||[]);for(const k of Object.keys(L))idx[k]=0;$('#pstack').innerHTML='';for(const k of ['disc','promo','ask','live','tick','soc','ses'])R[k]()},
  setCustom:a=>{L.alert.items=ALERT0.concat((a||[]).map((o,i)=>({id:'C'+(i+1),ty:o.ty||'news',en:o.text,am:o.am||o.text})))},
+ setPreset:p=>{if(!P[p])return false;st.preset=p;L.live.items=P[p].live;idx.live=0;R.live();return true},
  catalog:()=>Object.fromEntries(Object.entries(L).map(([k,g])=>[k,{n:g.n,items:g.items.filter(o=>!o.auto).map(o=>({id:o.id,t:o.t||'',en:o.cd?(o.cd==='ny'?'New York':'London')+' countdown':(o.en||'').replace('|',' · '),ty:o.ty||''}))}])),
  showNow:id=>{for(const [k,g] of Object.entries(L)){const o=g.items.find(x=>x.id===id);if(!o)continue;if(k==='alert'){R.alert(o);return}if(k==='name'){R.name();return}const p=pool(k),i=p.indexOf(o);if(i>=0){idx[k]=i;R[k]()}return}}};
 
