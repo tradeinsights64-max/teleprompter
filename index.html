@@ -23,6 +23,7 @@ color-scheme:dark;--font:"Noto Sans Ethiopic","Figtree",system-ui,sans-serif;--u
 .ln.head{font:800 calc(var(--fs)*.5)/1.4 var(--ui);color:var(--accent);text-transform:uppercase;letter-spacing:.08em;padding-top:.6em}
 .ln.cur{color:var(--fg)}
 .ln.done{color:#3a3f66}
+.ln.tail{padding-bottom:0}.ln.cont{padding-top:0}.ln.soon{color:#a9b0de}
 .w{transition:color .15s}.w.said{color:#8f96c7}.ln.cur .w.said{color:#9aa3d6}.w.now{color:var(--accent)}
 #marker{position:fixed;left:0;right:0;top:var(--readY);height:0;pointer-events:none;z-index:2}
 #marker::before{content:"";position:absolute;left:1.2vw;top:calc(var(--fs)*-.35);border-left:22px solid var(--accent);border-top:16px solid transparent;border-bottom:16px solid transparent}
@@ -91,10 +92,11 @@ button.sp{min-width:40px;padding:6px 10px;font-size:18px}
   <label title="Scroll speed 1–50 (← → keys). Same number = same speed every time.">Speed <button id="spDn" class="sp">−</button><input type="range" id="speed" min="1" max="50" step="1" value="15"><input type="number" id="spNum" min="1" max="50" inputmode="numeric" pattern="[0-9]*" value="15" title="Tap and type a speed (1–50)"><button id="spUp" class="sp">+</button></label>
   <label>Mic <input type="range" id="sens" min="1" max="10" value="6" title="Microphone sensitivity"></label>
   <button id="pos" title="Reading line position: top / middle / low (P)">⇕ Middle</button>
+  <button id="upL" class="sp" title="Move the reading line up (to the lens)">▲</button><button id="dnL" class="sp" title="Move the reading line down">▼</button>
   <button id="mirror" title="Mirror for beam-splitter glass (M)">Mirror</button>
   <button id="full" title="Full screen (F)">⛶</button>
   <button id="edit" title="Edit script (E)">✎ Script</button>
-  <div id="status"><span id="dot"></span><span id="stxt">Ready</span><span id="level"><i></i></span><span id="heard"></span><span style="opacity:.5;font-size:12px">v17</span></div>
+  <div id="status"><span id="dot"></span><span id="stxt">Ready</span><span id="level"><i></i></span><span id="heard"></span><span style="opacity:.5;font-size:12px">v19</span></div>
 </div>
 
 <div id="editor">
@@ -155,7 +157,8 @@ let S=store.get('ti-prompter',{script:SAMPLE,fs:64,speed:15,spv:2,mode:'voice',m
 // v8: speed is a number 1–50 (3 px/s per step at size 64); convert the old 10–140 slider value once
 if(S.spv!==2){S.speed=Math.max(1,Math.min(50,Math.round((+S.speed||45)/3)));S.spv=2}
 // v16: reading line back to Middle once (Molla: the white text must sit in the centre of the screen)
-if(S.posv!==16){S.pos='Middle';S.posv=16}
+// v19: and once more, also clearing any saved ▲▼ offset
+if(S.posv!==19){S.pos='Middle';S.off=0;S.posv=19}
 let L=[];          // lines: {el,kind,words:[{el,norm}]}
 let W=[];          // flat spoken words: {li,wi,norm}
 let ptr=0;         // index in W of next expected word
@@ -185,23 +188,44 @@ function build(){
     let kind='text';
     if(!t){if(lastGap)return;kind='gap'}else if(/^\[.*\]$/.test(t))kind='cue';else if(/^#{2,}/.test(t))kind='head';
     lastGap=kind==='gap';
-    const el=document.createElement('p');el.className='ln '+(kind==='text'?'':kind);
-    const line={el,kind,words:[]};
-    if(kind==='text'){
-      t.split(/\s+/).forEach((w,wi)=>{const sp=document.createElement('span');sp.className='w';sp.textContent=w;el.appendChild(sp);el.appendChild(document.createTextNode(' '));
-        const vars=variants(w).filter(Boolean);if(vars.length){const o={el:sp,li:L.length,vars};line.words.push(o);W.push(o)}});
-    }else el.textContent=kind==='head'?t.replace(/^#+\s*/,''):t;
-    track.appendChild(el);L.push(line);
+    if(kind==='text'){addText(track,t.split(/\s+/));return}
+    const el=document.createElement('p');el.className='ln '+kind;
+    el.textContent=kind==='head'?t.replace(/^#+\s*/,''):t;
+    track.appendChild(el);L.push({el,kind,words:[]});
   });
   const firstText=L.findIndex(l=>l.kind==='text');
-  setLine(Math.min(Math.max(S.line||0,0),L.length-1)<0?0:(L[S.line]?S.line:Math.max(0,firstText)),true);
+  // v19: the place is remembered by word, because line numbers change with the text size
+  const wd=S.line>0&&S.wd>0&&W.length?W[Math.min(S.wd,W.length-1)].li:-1;
+  setLine(wd>=0?wd:Math.max(0,firstText),true);
 }
+// v19: a long sentence is shown in parts of at most 2 rows (cut at ፣ ፤ where possible), so the white text always stays on the lens
+function addText(track,words){
+  const mk=ws=>{const el=document.createElement('p');el.className='ln';const sps=ws.map(w=>{const sp=document.createElement('span');sp.className='w';sp.textContent=w;el.appendChild(sp);el.appendChild(document.createTextNode(' '));return sp});return{el,sps,ws}};
+  const split=ws=>{
+    const p=mk(ws);track.appendChild(p.el);
+    const rows=new Set(p.sps.map(x=>x.offsetTop)).size;
+    if(rows<=2||ws.length<4)return[p];
+    const wd=p.sps.map(x=>x.offsetWidth),all=wd.reduce((x,y)=>x+y,0);let acc=0,best=1,bs=9;
+    for(let k=1;k<ws.length;k++){acc+=wd[k-1];const sc=Math.abs(acc/all-.5)-(/[፣፤፦?!,;:—]["”»]?$/.test(ws[k-1])?.22:0);if(sc<bs){bs=sc;best=k}}
+    p.el.remove();
+    return split(ws.slice(0,best)).concat(split(ws.slice(best)));
+  };
+  const parts=split(words);sent++;
+  parts.forEach((p,n)=>{
+    if(n>0)p.el.classList.add('cont');if(n<parts.length-1)p.el.classList.add('tail');
+    const line={el:p.el,kind:'text',words:[],sent};
+    p.sps.forEach((sp,k)=>{const vars=variants(p.ws[k]).filter(Boolean);if(vars.length){const o={el:sp,li:L.length,vars};line.words.push(o);W.push(o)}});
+    L.push(line);
+  });
+}
+let sent=0;
 function lineTop(i){return L[i]?L[i].el.offsetTop:0}
 function setLine(i,instant){
-  i=Math.max(0,Math.min(L.length-1,i));curLine=i;S.line=i;save();
-  L.forEach((l,k)=>{l.el.classList.toggle('cur',k===i);l.el.classList.toggle('done',k<i&&l.kind==='text')});
+  i=Math.max(0,Math.min(L.length-1,i));curLine=i;S.line=i;S.wd=Math.max(0,W.findIndex(w=>w.li>=i));save();
+  L.forEach((l,k)=>{l.el.classList.toggle('cur',k===i);l.el.classList.toggle('done',k<i&&l.kind==='text');l.el.classList.toggle('soon',k>i&&l.kind==='text'&&l.sent===L[i].sent)});
   const vh=window.innerHeight;
   const y=vh*parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--readY'))/100;
+  $('marker').style.top=y+'px';
   const tr=$('track');if(instant){tr.style.transition='none';requestAnimationFrame(()=>tr.style.transition='')}
   // v16: centre the whole white (current) block on the reading line, and keep it clear of the top fade and the bottom fade/control bar
   const h=L[i].el.offsetHeight,minTop=vh*0.15,maxBot=vh*0.74;
@@ -301,7 +325,7 @@ function stop(){running=false;$('go').textContent='▶ Start';stopRec();stopVAD(
 function status(){$('dot').className=running&&S.mode!=='auto'?'listen':'';$('stxt').textContent=!running?'Paused':S.mode==='voice'?'Listening (Amharic)…':S.mode==='vad'?'Scrolling while you talk':'Constant speed'}
 function setMode(m){S.mode=m;$('mode').value=m;save();if(running){stop();start()}else status()}
 function toast(t){const e=$('toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),4200)}
-function applyLook(){$('sens').value=S.sens||6;document.documentElement.style.setProperty('--fs',S.fs+'px');$('size').value=S.fs;$('szNum').value=S.fs;$('speed').value=S.speed;$('spNum').value=S.speed;$('stage').classList.toggle('mirror',!!S.mirror);$('mirror').classList.toggle('on',!!S.mirror);requestAnimationFrame(()=>setLine(curLine,true))}
+function applyLook(){$('sens').value=S.sens||6;document.documentElement.style.setProperty('--fs',S.fs+'px');$('size').value=S.fs;$('szNum').value=S.fs;$('speed').value=S.speed;$('spNum').value=S.speed;$('stage').classList.toggle('mirror',!!S.mirror);$('mirror').classList.toggle('on',!!S.mirror);requestAnimationFrame(()=>L.length?build():0)}
 $('go').onclick=()=>running?stop():start();
 $('mode').onchange=e=>setMode(e.target.value);
 $('back').onclick=()=>{const n=nextTextLine(curLine,-1);const f=W.findIndex(w=>w.li>=n);if(f>=0)ptr=f;setLine(n)};
@@ -320,8 +344,10 @@ $('spUp').onclick=()=>setSpeed(S.speed+1,true);
 $('sens').oninput=e=>{S.sens=+e.target.value;save()};
 $('mirror').onclick=()=>{S.mirror=!S.mirror;save();applyLook()};
 const POS=[{n:'Top',y:30},{n:'Middle',y:46},{n:'Low',y:58}];
-function applyPos(){const p=POS.find(o=>o.n===S.pos)||POS[1];document.documentElement.style.setProperty('--readY',p.y+'vh');$('pos').textContent='⇕ '+p.n;if(typeof curLine!=='undefined'&&L&&L.length)setLine(curLine)}
-$('pos').onclick=()=>{const i=POS.findIndex(o=>o.n===S.pos);S.pos=POS[((i<0?1:i)+1)%POS.length].n;save();applyPos();toast&&toast('Reading line: '+S.pos)};
+function applyPos(){const p=POS.find(o=>o.n===S.pos)||POS[1];document.documentElement.style.setProperty('--readY',Math.max(20,Math.min(65,p.y+(S.off||0)))+'vh');$('pos').textContent='⇕ '+p.n;if(typeof curLine!=='undefined'&&L&&L.length)setLine(curLine)}
+$('pos').onclick=()=>{const i=POS.findIndex(o=>o.n===S.pos);S.pos=POS[((i<0?1:i)+1)%POS.length].n;S.off=0;save();applyPos();toast&&toast('Reading line: '+S.pos)};
+function nudge(d){S.off=Math.max(-20,Math.min(20,(S.off||0)+d));save();applyPos();toast('Reading line '+(S.off>0?'+':'')+S.off)}
+$('upL').onclick=()=>nudge(-2);$('dnL').onclick=()=>nudge(2);
 applyPos();
 $('full').onclick=()=>{const d=document,el=d.documentElement;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{const f=el.requestFullscreen||el.webkitRequestFullscreen;if(f){const p=f.call(el);p&&p.catch&&p.catch(()=>toast('Full screen: use Share → Add to Home Screen for a full-screen app.'))}else toast('Full screen: use Share → Add to Home Screen for a full-screen app.')}};
 /* ---------- script library ---------- */
@@ -384,7 +410,7 @@ document.addEventListener('keydown',e=>{
   else if(k==='e'||k==='E'){e.preventDefault();$('edit').click()}
   else if(k==='1')setMode('voice');else if(k==='2')setMode('vad');else if(k==='3')setMode('auto');
 });
-window.addEventListener('resize',()=>setLine(curLine,true));
+window.addEventListener('resize',()=>build());
 let tx=0,ty=0,tt=0;
 $('stage').addEventListener('touchstart',e=>{const t=e.touches[0];tx=t.clientX;ty=t.clientY;tt=performance.now()},{passive:true});
 $('stage').addEventListener('touchend',e=>{const t=e.changedTouches[0],dy=t.clientY-ty,dx=t.clientX-tx;
@@ -447,6 +473,8 @@ setInterval(keepAwake,30000);
 /* ---------- boot ---------- */
 $('mode').value=S.mode;
 document.fonts&&document.fonts.ready.then(()=>{build();applyLook()});
+// v19: the Ethiopic font can arrive after the text is laid out: lay it out again
+document.fonts&&document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',()=>build());
 build();applyLook();
 $('editor').hidden=true;status();
 const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
