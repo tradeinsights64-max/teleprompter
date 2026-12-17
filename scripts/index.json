@@ -1,6 +1,6 @@
 {
   "note": "Only THIS week's scripts are listed (Molla). Every Friday ... The teleprompter deletes scripts that leave this list. EXCEPTION: entries with \"folder\" (e.g. Ephrem) are a guest's own scripts in scripts/<folder>/ — NOT part of the Friday cleanup and NOT fed from Trello; never remove or rewrite them unless Molla asks. \"purge\": title words — any local (device-saved) non-folder script whose title contains one is deleted on the device; keep only old-script words here. When a script's text changes, change its \"v\" too or devices keep the old copy.",
-  "open": "free-academy-ads",
+  "open": "ep07-trading-routine",
   "purge": [
     "episode 5",
     "episode 4",
@@ -15,6 +15,30 @@
   ],
   "scripts": [
     {
+      "id": "ep07-trading-routine",
+      "title": "☁ Episode 7 — Trading Routine (before, during, after)",
+      "file": "ep07-trading-routine.txt",
+      "v": "c3e58d740d"
+    },
+    {
+      "id": "ep07-product-intros",
+      "title": "☁ Episode 7 — Intro & outro for the products",
+      "file": "ep07-product-intros.txt",
+      "v": "a463e5816a"
+    },
+    {
+      "id": "bot-trust-email",
+      "title": "📱 Bot trust — Email ለምን እንጠይቃለን (35 s)",
+      "file": "bot-trust-email.txt",
+      "v": "18d8449791"
+    },
+    {
+      "id": "partner-change",
+      "title": "📱 Partner change — ወደ Trade Insight መመለስ (60 s)",
+      "file": "partner-change.txt",
+      "v": "65ad2c5e29"
+    },
+    {
       "id": "free-academy-ads",
       "title": "📱 Free Academy — 3 short ads (A, B, C)",
       "file": "free-academy-ads.txt",
@@ -25,18 +49,6 @@
       "title": "📱 Gold Weekly Outlook — week of Dec 14 (1 min)",
       "file": "gold-weekly-outlook.txt",
       "v": "ec08d32f1f"
-    },
-    {
-      "id": "ep07-trading-routine",
-      "title": "☁ Episode 7 — Trading Routine (before, during, after)",
-      "file": "ep07-trading-routine.txt",
-      "v": "0b77f1cbf9"
-    },
-    {
-      "id": "ep07-product-intros",
-      "title": "☁ Episode 7 — Intro & outro for the products",
-      "file": "ep07-product-intros.txt",
-      "v": "a3485b537f"
     },
     {
       "id": "ephrem-w2-1",
@@ -79,5 +91,5 @@
       "v": "1892577ddf"
     }
   ],
-  "updated": "2026-12-16T20:09:00Z"
+  "updated": "2026-12-17T07:10:07Z"
 }
