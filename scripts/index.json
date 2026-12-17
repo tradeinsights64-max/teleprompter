@@ -21,6 +21,12 @@
       "v": "c3e58d740d"
     },
     {
+      "id": "trading-dna",
+      "title": "📱 Trading DNA — ራሳችሁን እወቁ (2 min)",
+      "file": "trading-dna.txt",
+      "v": "f9681be6a1"
+    },
+    {
       "id": "ep07-product-intros",
       "title": "☁ Episode 7 — Intro & outro for the products",
       "file": "ep07-product-intros.txt",
@@ -91,5 +97,5 @@
       "v": "1892577ddf"
     }
   ],
-  "updated": "2026-12-17T07:10:07Z"
+  "updated": "2026-12-17T09:36:00Z"
 }
