@@ -231,6 +231,7 @@ function setLine(i,instant){
   const h=L[i].el.offsetHeight,minTop=vh*0.15,maxBot=vh*0.74;
   let top=y-h/2;if(top+h>maxBot)top=maxBot-h;if(top<minTop)top=minTop;
   tr.style.transform=`translateY(${top-lineTop(i)}px)`;
+  if(instant)void tr.offsetHeight; // v19: apply the jump before the animation is switched back on
   // move pointer to first word of this line if pointer is outside it
   const f=W.findIndex(w=>w.li>=i);if(f>=0&&(W[ptr]?W[ptr].li!==i:true)&&!(W[ptr]&&W[ptr].li>i&&W[ptr].li<i))ptr=W[ptr]&&W[ptr].li===i?ptr:f;
   paintWords();
