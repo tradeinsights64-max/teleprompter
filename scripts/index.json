@@ -13,47 +13,6 @@
     "1% rule",
     "fomo"
   ],
-  "scripts": [
-    {
-      "id": "ephrem-w2-1",
-      "title": "1. ገንዘብ ልክ እንደ ስፒከር ነው",
-      "file": "ephrem/ephrem-w2-1-money-speaker.txt",
-      "folder": "Ephrem",
-      "ord": 1,
-      "v": "f574ab5546"
-    },
-    {
-      "id": "ephrem-w2-2",
-      "title": "2. The Science of Getting Rich፡ Chapter 5 — ፈጣሪ ሁኑ",
-      "file": "ephrem/ephrem-w2-2-book-ch5.txt",
-      "folder": "Ephrem",
-      "ord": 2,
-      "v": "90808903b5"
-    },
-    {
-      "id": "ephrem-w2-3",
-      "title": "3. እኛ ነጋዴዎች የት እንሳሳታለን?",
-      "file": "ephrem/ephrem-w2-3-ethiopian-business.txt",
-      "folder": "Ephrem",
-      "ord": 3,
-      "v": "5ef29bff26"
-    },
-    {
-      "id": "ephrem-w2-4",
-      "title": "4. Online ስራ፡ ስልካችሁን ወደ ስራ ቀይሩ",
-      "file": "ephrem/ephrem-w2-4-online-business.txt",
-      "folder": "Ephrem",
-      "ord": 4,
-      "v": "ca2c415aa0"
-    },
-    {
-      "id": "ephrem-w2-5",
-      "title": "5. Global Financial Market፡ ገንዘቡ ወደ ማን ይሄዳል?",
-      "file": "ephrem/ephrem-w2-5-global-financial-markets.txt",
-      "folder": "Ephrem",
-      "ord": 5,
-      "v": "1892577ddf"
-    }
-  ],
-  "updated": "2026-12-17T21:42:23Z"
+  "scripts": [],
+  "updated": "2026-12-18T16:20:00Z"
 }
