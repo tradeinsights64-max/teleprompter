@@ -24,7 +24,25 @@
       "id": "ep08-script",
       "title": "☁ Episode 8 — ምንም Trade ሳታደርግ መቀመጥ",
       "file": "ep08-script.txt",
-      "v": "fd8219b403"
+      "v": "d8007540f5"
+    },
+    {
+      "id": "short-zTkFvVwF",
+      "title": "📱 ለምን በነፃ አስተምራለሁ? (short)",
+      "file": "shorts/short-zTkFvVwF.txt",
+      "v": "cfc4a9c465"
+    },
+    {
+      "id": "short-nQXLEm01",
+      "title": "📱 Backtest በapp ውስጥ የት አለ? (short)",
+      "file": "shorts/short-nQXLEm01.txt",
+      "v": "f8e737628a"
+    },
+    {
+      "id": "short-QsxGHQfD",
+      "title": "📱 ዛሬ ለምን አንድም ትሬድ አልገባሁም (short)",
+      "file": "shorts/short-QsxGHQfD.txt",
+      "v": "a8fe873f28"
     },
     {
       "id": "ephrem-w3-1",
@@ -67,5 +85,5 @@
       "v": "f850413a18"
     }
   ],
-  "updated": "2026-12-22T04:48:52Z"
+  "updated": "2026-12-24T07:07:25Z"
 }
