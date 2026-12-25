@@ -1,6 +1,6 @@
 {
   "note": "Only THIS week's scripts are listed (Molla). Every Friday ... The teleprompter deletes scripts that leave this list. EXCEPTION: entries with \"folder\" (e.g. Ephrem) are a guest's own scripts in scripts/<folder>/ — NOT part of the Friday cleanup and NOT fed from Trello; never remove or rewrite them unless Molla asks. \"purge\": title words — any local (device-saved) non-folder script whose title contains one is deleted on the device; keep only old-script words here. When a script's text changes, change its \"v\" too or devices keep the old copy.",
-  "open": "ep08-script",
+  "open": "gold-weekly-outlook",
   "purge": [
     "episode 5",
     "episode 4",
@@ -16,9 +16,9 @@
   "scripts": [
     {
       "id": "gold-weekly-outlook",
-      "title": "📱 Gold Weekly Outlook — week of Dec 21 (1 min)",
+      "title": "📱 Gold Weekly Outlook — week of Dec 28 (1 min)",
       "file": "gold-weekly-outlook.txt",
-      "v": "db462a7b6c"
+      "v": "7b7de032e6"
     },
     {
       "id": "ep08-script",
@@ -79,5 +79,5 @@
       "v": "f850413a18"
     }
   ],
-  "updated": "2026-12-24T10:18:45Z"
+  "updated": "2026-12-25T22:39:44Z"
 }
