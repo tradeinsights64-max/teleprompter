@@ -39,45 +39,45 @@
       "v": "a8fe873f28"
     },
     {
-      "id": "ephrem-w3-1",
-      "title": "1. Channel: ስራችንን የሚያከብዱ ነገሮች (communication)",
-      "file": "ephrem/ephrem-w3-1-channel-communication.txt",
+      "id": "ephrem-w4-1",
+      "title": "1. Channel: ቃል",
+      "file": "ephrem/ephrem-w4-1-channel-kal.txt",
       "folder": "Ephrem",
       "ord": 1,
-      "v": "51fd73bd25"
+      "v": "31d261a076"
     },
     {
-      "id": "ephrem-w3-2",
-      "title": "2. Book Summaries: The Science of Getting Rich — Chapter 6",
-      "file": "ephrem/ephrem-w3-2-book-ch6.txt",
+      "id": "ephrem-w4-2",
+      "title": "2. Book Summaries: The Science of Getting Rich — Chapter 7 (Gratitude)",
+      "file": "ephrem/ephrem-w4-2-book-ch7.txt",
       "folder": "Ephrem",
       "ord": 2,
-      "v": "a90ff954d0"
+      "v": "5a32cac960"
     },
     {
-      "id": "ephrem-w3-3",
-      "title": "3. Ethiopian Business: ከማን ጋር business እንስራ?",
-      "file": "ephrem/ephrem-w3-3-ethiopian-business.txt",
+      "id": "ephrem-w4-3",
+      "title": "3. Ethiopian Business: ዱቤ",
+      "file": "ephrem/ephrem-w4-3-ethiopian-business-dube.txt",
       "folder": "Ephrem",
       "ord": 3,
-      "v": "29169c6aea"
+      "v": "fefd460072"
     },
     {
-      "id": "ephrem-w3-4",
-      "title": "4. Online Business: ራሳችሁንና ያላችሁን online አውጡ",
-      "file": "ephrem/ephrem-w3-4-online-business.txt",
+      "id": "ephrem-w4-4",
+      "title": "4. Online Business: አጋጣሚውን በጊዜ መጠቀም",
+      "file": "ephrem/ephrem-w4-4-online-business.txt",
       "folder": "Ephrem",
       "ord": 4,
-      "v": "84cac29c52"
+      "v": "827c75bfb1"
     },
     {
-      "id": "ephrem-w3-5",
-      "title": "5. Global Financial Markets: ገና ስትገቡ ኪሳችሁን ጠብቁ",
-      "file": "ephrem/ephrem-w3-5-global-financial-markets.txt",
+      "id": "ephrem-w4-5",
+      "title": "5. Global Financial Markets: Demo account እና backtest",
+      "file": "ephrem/ephrem-w4-5-global-financial-markets.txt",
       "folder": "Ephrem",
       "ord": 5,
-      "v": "f850413a18"
+      "v": "d022173fbc"
     }
   ],
-  "updated": "2026-12-25T22:39:44Z"
+  "updated": "2026-12-26T08:18:52Z"
 }
