@@ -96,7 +96,7 @@ button.sp{min-width:40px;padding:6px 10px;font-size:18px}
   <button id="mirror" title="Mirror for beam-splitter glass (M)">Mirror</button>
   <button id="full" title="Full screen (F)">⛶</button>
   <button id="edit" title="Edit script (E)">✎ Script</button>
-  <div id="status"><span id="dot"></span><span id="stxt">Ready</span><span id="level"><i></i></span><span id="heard"></span><span style="opacity:.5;font-size:12px">v19</span></div>
+  <div id="status"><span id="dot"></span><span id="stxt">Ready</span><span id="level"><i></i></span><span id="heard"></span><span style="opacity:.5;font-size:12px">v20</span></div>
 </div>
 
 <div id="editor">
@@ -178,7 +178,13 @@ function wsim(spoken,target){let best=0;for(const v of target.vars){const s=sim(
 /* ---------- build ---------- */
 function parse(text){
   if($('cleanTrello').checked){const i=text.indexOf('## 📜 SCRIPT');if(i>=0)text=text.slice(i+'## 📜 SCRIPT'.length)}
-  return text.replace(/\r/g,'').split('\n').map(s=>s.trim());
+  // v20: a sentence that was cut at ፣ or ፤ into several lines is put back together, so one thought is one block
+  const out=[];
+  text.replace(/\r/g,'').split('\n').map(s=>s.trim()).forEach(t=>{
+    const p=out[out.length-1],plain=x=>x&&!/^\[.*\]$/.test(x)&&!/^#{2,}/.test(x);
+    if(plain(p)&&plain(t)&&/[፣፤፥,;]["”»]?$/.test(p))out[out.length-1]=p+' '+t;else out.push(t);
+  });
+  return out;
 }
 function build(){
   const track=$('track');track.innerHTML='';L=[];W=[];
@@ -198,15 +204,16 @@ function build(){
   const wd=S.line>0&&S.wd>0&&W.length?W[Math.min(S.wd,W.length-1)].li:-1;
   setLine(wd>=0?wd:Math.max(0,firstText),true);
 }
-// v19: a long sentence is shown in parts of at most 2 rows (cut at ፣ ፤ where possible), so the white text always stays on the lens
+// v20: a whole sentence is shown at once, using the free height of the screen; if it is a little too tall its text gets slightly smaller, and only then is it cut (at ፣ ፤ where possible)
 function addText(track,words){
   const mk=ws=>{const el=document.createElement('p');el.className='ln';const sps=ws.map(w=>{const sp=document.createElement('span');sp.className='w';sp.textContent=w;el.appendChild(sp);el.appendChild(document.createTextNode(' '));return sp});return{el,sps,ws}};
+  const room=window.innerHeight*0.58; // setLine keeps the white block between 15% and 74% of the screen
   const split=ws=>{
     const p=mk(ws);track.appendChild(p.el);
-    const rows=new Set(p.sps.map(x=>x.offsetTop)).size;
-    if(rows<=2||ws.length<4)return[p];
+    for(const k of [1,.92,.84]){p.el.style.fontSize=k<1?`calc(var(--fs)*${k})`:'';if(p.el.offsetHeight<=room||ws.length<4)return[p]}
+    p.el.style.fontSize='';
     const wd=p.sps.map(x=>x.offsetWidth),all=wd.reduce((x,y)=>x+y,0);let acc=0,best=1,bs=9;
-    for(let k=1;k<ws.length;k++){acc+=wd[k-1];const sc=Math.abs(acc/all-.5)-(/[፣፤፦?!,;:—]["”»]?$/.test(ws[k-1])?.22:0);if(sc<bs){bs=sc;best=k}}
+    for(let k=1;k<ws.length;k++){acc+=wd[k-1];const sc=Math.abs(acc/all-.5)-(/[፣፤፦?!,;:—]["”»]?$/.test(ws[k-1])?.3:0);if(sc<bs){bs=sc;best=k}}
     p.el.remove();
     return split(ws.slice(0,best)).concat(split(ws.slice(best)));
   };
@@ -222,7 +229,7 @@ let sent=0;
 function lineTop(i){return L[i]?L[i].el.offsetTop:0}
 function setLine(i,instant){
   i=Math.max(0,Math.min(L.length-1,i));curLine=i;S.line=i;S.wd=Math.max(0,W.findIndex(w=>w.li>=i));save();
-  L.forEach((l,k)=>{l.el.classList.toggle('cur',k===i);l.el.classList.toggle('done',k<i&&l.kind==='text');l.el.classList.toggle('soon',k>i&&l.kind==='text'&&l.sent===L[i].sent)});
+  L.forEach((l,k)=>{l.el.classList.toggle('cur',k===i);l.el.classList.toggle('done',k<i&&l.kind==='text');l.el.classList.toggle('soon',k>i&&l.kind==='text'&&(l.sent===L[i].sent||l.sent===L[i].sent+1))});
   const vh=window.innerHeight;
   const y=vh*parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--readY'))/100;
   $('marker').style.top=y+'px';

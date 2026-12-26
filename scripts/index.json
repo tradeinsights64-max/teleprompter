@@ -44,7 +44,7 @@
       "file": "ephrem/ephrem-w4-1-channel-kal.txt",
       "folder": "Ephrem",
       "ord": 1,
-      "v": "31d261a076"
+      "v": "461e90af38"
     },
     {
       "id": "ephrem-w4-2",
@@ -52,7 +52,7 @@
       "file": "ephrem/ephrem-w4-2-book-ch7.txt",
       "folder": "Ephrem",
       "ord": 2,
-      "v": "5a32cac960"
+      "v": "103103f8b0"
     },
     {
       "id": "ephrem-w4-3",
@@ -60,7 +60,7 @@
       "file": "ephrem/ephrem-w4-3-ethiopian-business-dube.txt",
       "folder": "Ephrem",
       "ord": 3,
-      "v": "fefd460072"
+      "v": "b2ea3bdfc1"
     },
     {
       "id": "ephrem-w4-4",
@@ -68,7 +68,7 @@
       "file": "ephrem/ephrem-w4-4-online-business.txt",
       "folder": "Ephrem",
       "ord": 4,
-      "v": "827c75bfb1"
+      "v": "118143f4d0"
     },
     {
       "id": "ephrem-w4-5",
@@ -76,8 +76,8 @@
       "file": "ephrem/ephrem-w4-5-global-financial-markets.txt",
       "folder": "Ephrem",
       "ord": 5,
-      "v": "d022173fbc"
+      "v": "164c72ac74"
     }
   ],
-  "updated": "2026-12-26T08:18:52Z"
+  "updated": "2026-12-26T08:31:15Z"
 }
