@@ -1,6 +1,6 @@
 {
   "note": "Only THIS week's scripts are listed (Molla). Every Friday ... The teleprompter deletes scripts that leave this list. EXCEPTION: entries with \"folder\" (e.g. Ephrem) are a guest's own scripts in scripts/<folder>/ — NOT part of the Friday cleanup and NOT fed from Trello; never remove or rewrite them unless Molla asks. \"purge\": title words — any local (device-saved) non-folder script whose title contains one is deleted on the device; keep only old-script words here. When a script's text changes, change its \"v\" too or devices keep the old copy.",
-  "open": "gold-weekly-outlook",
+  "open": "ep09-script",
   "purge": [
     "episode 5",
     "episode 4",
@@ -19,6 +19,12 @@
       "title": "📱 Gold Weekly Outlook — week of Dec 28 (1 min)",
       "file": "gold-weekly-outlook.txt",
       "v": "7f4b686eb5"
+    },
+    {
+      "id": "ep09-script",
+      "title": "☁ Episode 9 — Forex ከ 0 እንዴት ይጀመራል? 6 እርምጃዎች",
+      "file": "ep09-script.txt",
+      "v": "5bb97d5455"
     },
     {
       "id": "ep08-script",
@@ -79,5 +85,5 @@
       "v": "164c72ac74"
     }
   ],
-  "updated": "2026-12-26T16:53:35Z"
+  "updated": "2026-12-29T04:48:48Z"
 }
