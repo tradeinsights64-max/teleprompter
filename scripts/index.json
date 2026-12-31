@@ -24,7 +24,19 @@
       "id": "ep09-script",
       "title": "☁ Episode 9 — Forex ከ 0 እንዴት ይጀመራል? 6 እርምጃዎች",
       "file": "ep09-script.txt",
-      "v": "5bb97d5455"
+      "v": "d82202c5fb"
+    },
+    {
+      "id": "short-IVUQ11Ug",
+      "title": "📱 ነፃ 1 ወር mentorship (short)",
+      "file": "shorts/short-IVUQ11Ug.txt",
+      "v": "f8d650601e"
+    },
+    {
+      "id": "short-PVH9wGVO",
+      "title": "📱 Demo account ላይ trade ማድረግ ይቻላል? (short)",
+      "file": "shorts/short-PVH9wGVO.txt",
+      "v": "c4c7681dbf"
     },
     {
       "id": "ep08-script",
@@ -85,5 +97,5 @@
       "v": "164c72ac74"
     }
   ],
-  "updated": "2026-12-29T04:48:48Z"
+  "updated": "2026-12-31T07:00:59Z"
 }
